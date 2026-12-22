@@ -612,4 +612,11 @@
           }
         });
         audio.addEventListener("error", function () {
-          var estado = document.getElementById("esta
+          var estado = document.getElementById("estadoAudio");
+          if (estado) estado.textContent = "No se encontró cancion.mp3 en la raíz del repositorio";
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
