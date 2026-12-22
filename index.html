@@ -1,190 +1,385 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mis XV Años - Valeria</title>
-  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mis XV Años - Alisson</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --dorado: #d4af37;
-      --rosa-suave: #fdf6f6;
-      --texto: #4a4a4a;
+      --vino: #7a1419;
+      --vino-oscuro: #4e0b0e;
+      --oro: #c59b43;
+      --crema: #fbf8f3;
+      --papel: #ffffff;
+      --texto: #3c2a29;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: 'Montserrat', sans-serif;
-      background-color: var(--rosa-suave);
+      background: #1b1414;
+      font-family: 'Cormorant Garamond', serif;
       color: var(--texto);
+      display: flex;
+      justify-content: center;
+      padding: 0;
+    }
+    .invitacion {
+      width: 100%;
+      max-width: 480px;
+      background: var(--crema);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.45);
+      overflow: hidden;
+    }
+    .seccion {
+      padding: 28px 22px;
       text-align: center;
-      overflow-x: hidden;
+      position: relative;
+      border-bottom: 1px solid rgba(197, 155, 67, 0.25);
     }
-
-    /* Pantalla de bienvenida (Sobre) */
-    #portada {
-      position: fixed;
-      top: 0; left: 0; width: 100%; height: 100vh;
-      background: linear-gradient(135deg, #2c1e2e 0%, #4e334a 100%);
-      color: white;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      z-index: 100;
-      transition: opacity 0.8s ease, visibility 0.8s ease;
+    .marco-foto {
+      width: 230px;
+      height: 290px;
+      margin: 0 auto 16px;
+      border-radius: 130px 130px 16px 16px;
+      border: 4px solid var(--oro);
+      overflow: hidden;
+      background: #e8dfd3;
     }
-    #portada.oculto { opacity: 0; visibility: hidden; }
-    #portada h1 { font-family: 'Great Vibes', cursive; font-size: 4rem; color: var(--dorado); margin-bottom: 10px; }
-    .btn-abrir {
-      margin-top: 25px;
-      padding: 12px 30px;
-      background-color: var(--dorado);
+    .marco-foto img, .ovalo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .liston {
+      background: linear-gradient(90deg, var(--vino-oscuro), var(--vino), var(--vino-oscuro));
+      color: #f6e7c1;
+      font-family: 'Cinzel', serif;
+      letter-spacing: 3px;
+      padding: 10px 14px;
+      font-size: 1.05rem;
+      border-top: 2px solid var(--oro);
+      border-bottom: 2px solid var(--oro);
+    }
+    .nombre-xv {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3.6rem;
+      color: var(--vino);
+      line-height: 1.05;
+      margin: 10px 0 6px;
+    }
+    .ilustracion-banner {
+      margin: 14px auto;
+      padding: 18px 14px;
+      border-radius: 16px;
+      background: radial-gradient(circle at top, #fffdf9, #f2e8da);
+      border: 1px solid rgba(197, 155, 67, 0.45);
+    }
+    .reproductor {
+      margin-top: 14px;
+      background: var(--vino);
       color: #fff;
-      border: none;
-      border-radius: 30px;
-      font-size: 1rem;
-      font-weight: 600;
-      cursor: pointer;
-      box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
-      animation: pulso 2s infinite;
+      border-radius: 14px;
+      padding: 14px 16px;
     }
-    @keyframes pulso {
-      0% { transform: scale(1); }
-      50% { transform: scale(1.05); }
-      100% { transform: scale(1); }
-    }
-
-    /* Contenido principal */
-    .contenedor {
-      max-width: 500px;
-      margin: 0 auto;
-      padding: 40px 20px;
-      background: white;
-      box-shadow: 0 0 20px rgba(0,0,0,0.05);
-      min-height: 100vh;
-    }
-    .titulo-xv { font-family: 'Great Vibes', cursive; font-size: 3.5rem; color: var(--dorado); margin: 10px 0; }
-    .subtitulo { text-transform: uppercase; letter-spacing: 3px; font-size: 0.85rem; color: #888; }
-    .fecha-caja {
-      margin: 25px 0;
-      padding: 15px;
-      border-top: 1px solid var(--dorado);
-      border-bottom: 1px solid var(--dorado);
-      font-weight: 600;
-    }
-
-    /* Cuenta regresiva */
-    .contador {
+    .reproductor-fila {
       display: flex;
-      justify-content: center;
-      gap: 15px;
-      margin: 25px 0;
+      align-items: center;
+      gap: 12px;
+      margin-top: 10px;
     }
-    .tiempo-caja {
-      background: var(--rosa-suave);
-      padding: 10px;
-      border-radius: 10px;
-      width: 70px;
-      border: 1px solid #f0dede;
+    .btn-play {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: none;
+      background: var(--oro);
+      color: #fff;
+      font-size: 1.1rem;
+      cursor: pointer;
+      flex-shrink: 0;
     }
-    .tiempo-caja span { display: block; font-size: 1.5rem; font-weight: 600; color: var(--dorado); }
-    .tiempo-caja small { font-size: 0.7rem; text-transform: uppercase; }
-
-    /* Botones de acción */
-    .tarjeta {
-      background: var(--rosa-suave);
-      padding: 20px;
-      border-radius: 15px;
-      margin: 20px 0;
+    .barra {
+      flex: 1;
+      height: 5px;
+      background: rgba(255,255,255,0.28);
+      border-radius: 999px;
+      overflow: hidden;
     }
-    .tarjeta h3 { color: var(--dorado); margin-bottom: 8px; }
+    .progreso {
+      width: 32%;
+      height: 100%;
+      background: #f6e7c1;
+      transition: width 0.4s linear;
+    }
+    .cita {
+      font-style: italic;
+      font-size: 1.15rem;
+      line-height: 1.5;
+      margin: 16px 0;
+    }
+    .titulo-cursiva {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.5rem;
+      color: var(--vino);
+      margin-bottom: 4px;
+    }
+    .nombres-lista {
+      font-family: 'Cinzel', serif;
+      font-size: 0.92rem;
+      letter-spacing: 1.5px;
+      line-height: 1.7;
+    }
+    .fecha-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 10px;
+      margin: 16px 0;
+      padding: 12px 0;
+      border-top: 1px solid var(--oro);
+      border-bottom: 1px solid var(--oro);
+      font-family: 'Cinzel', serif;
+      font-weight: 600;
+    }
+    .contador-box {
+      background: linear-gradient(180deg, var(--vino), var(--vino-oscuro));
+      color: #fff;
+      border-radius: 14px;
+      padding: 18px 12px;
+      margin-top: 14px;
+    }
+    .contador-box h3 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.3rem;
+      color: #f6e7c1;
+      font-weight: normal;
+      margin-bottom: 8px;
+    }
+    .reloj {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      font-family: 'Cinzel', serif;
+    }
+    .reloj strong { display: block; font-size: 1.45rem; }
+    .reloj span { font-size: 0.68rem; letter-spacing: 1px; opacity: 0.9; }
     .btn {
       display: inline-block;
       margin-top: 12px;
-      padding: 12px 25px;
-      background: var(--dorado);
-      color: white;
+      padding: 10px 22px;
+      border-radius: 999px;
+      background: var(--vino);
+      color: #fff;
       text-decoration: none;
-      border-radius: 25px;
-      font-size: 0.9rem;
-      font-weight: 600;
+      font-family: 'Cinzel', serif;
+      font-size: 0.8rem;
+      letter-spacing: 1.5px;
+      border: none;
+      cursor: pointer;
     }
-    .btn-whatsapp { background: #25D366; }
+    .bloque-evento {
+      margin: 18px 0;
+      padding: 16px;
+      background: var(--papel);
+      border-radius: 14px;
+      border: 1px solid rgba(197, 155, 67, 0.35);
+    }
+    .bloque-evento h4 {
+      font-family: 'Cinzel', serif;
+      color: var(--vino);
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+    .hashtag {
+      font-family: 'Cinzel', serif;
+      color: var(--vino);
+      font-weight: 700;
+      font-size: 1.15rem;
+      margin-top: 8px;
+    }
+    .cierre {
+      background: radial-gradient(circle at center, #691015, #2b0709);
+      color: #fff;
+      padding: 34px 20px;
+    }
+    .ovalo {
+      width: 240px;
+      height: 310px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      border: 4px solid var(--oro);
+      overflow: hidden;
+    }
+    .cierre p { font-style: italic; font-size: 1.15rem; }
+    .cierre .grande {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3rem;
+      color: #f6e7c1;
+      margin-top: 6px;
+    }
   </style>
 </head>
 <body>
+  <main class="invitacion">
+    <!-- Portada -->
+    <section class="seccion">
+      <div class="marco-foto">
+        <!-- Reemplaza src por la URL o ruta de la foto de la quinceañera -->
+        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80" alt="Quinceañera" />
+      </div>
+      <div class="liston">MIS XV AÑOS</div>
+      <h1 class="nombre-xv">Alisson</h1>
 
-  <!-- Pantalla de sobre inicial -->
-  <div id="portada">
-    <p class="subtitulo" style="color: #eee;">Estás invitado a</p>
-    <h1>Mis XV Años</h1>
-    <p>Valeria Sofía</p>
-    <button class="btn-abrir" onclick="abrirInvitacion()">Abrir Invitación</button>
-  </div>
+      <div class="ilustracion-banner">
+        <p style="font-family:'Cinzel',serif;font-size:0.85rem;color:var(--vino);">🌹 CHARRO • ROSAS • DORADO 🌹</p>
+        <p style="font-size:0.95rem;margin-top:6px;">Cambia esta imagen por tu ilustración en PNG transparente en GitHub.</p>
+      </div>
 
-  <!-- Invitación completa -->
-  <div class="contenedor">
-    <p class="subtitulo">Con la bendición de mis padres</p>
-    <h2 class="titulo-xv">Valeria Sofía</h2>
-    <p>Te invito a celebrar este día tan especial e inolvidable en mi vida.</p>
+      <div class="reproductor">
+        <p style="font-size:0.95rem;">Presiona el ♥ para reproducir la canción</p>
+        <div class="reproductor-fila">
+          <button class="btn-play" id="btnAudio" onclick="toggleAudio()">♥</button>
+          <div class="barra"><div class="progreso" id="progresoAudio"></div></div>
+        </div>
+        <!-- Agrega aquí un archivo MP3 subido a tu repo, ej: src="cancion.mp3" -->
+        <audio id="audioFondo" loop></audio>
+      </div>
 
-    <div class="fecha-caja">
-      SÁBADO 20 DE NOVIEMBRE • 2027
-    </div>
+      <p class="cita">
+        “Hace quince años mis padres daban gracias a Dios por mí. Hoy doy gracias a Dios por ellos, por mi hermano y mi familia, por cuidarme y hacerme sentir tan amada.”
+      </p>
+    </section>
 
-    <p class="subtitulo">Faltan:</p>
-    <div class="contador" id="reloj">
-      <div class="tiempo-caja"><span id="dias">00</span><small>Días</small></div>
-      <div class="tiempo-caja"><span id="horas">00</span><small>Hrs</small></div>
-      <div class="tiempo-caja"><span id="minutos">00</span><small>Min</small></div>
-      <div class="tiempo-caja"><span id="segundos">00</span><small>Seg</small></div>
-    </div>
+    <!-- Padres y Padrinos -->
+    <section class="seccion">
+      <div class="titulo-cursiva">Mis Padres</div>
+      <div class="nombres-lista">PAOLA MUÑIZ ÁLVAREZ<br />LUCIO SÁNCHEZ GUTIÉRREZ</div>
 
-    <div class="tarjeta">
-      <h3>Recepción y Fiesta</h3>
-      <p><strong>Salón Los Álamos</strong></p>
-      <p>8:00 PM</p>
-      <!-- Cambia este enlace por la ubicación real en Google Maps -->
-      <a href="https://maps.google.com/?q=Tuxtla+Gutierrez+Chiapas" target="_blank" class="btn">Ver Ubicación en Mapa</a>
-    </div>
+      <div class="titulo-cursiva" style="margin-top:20px;">Mis Padrinos</div>
+      <div class="nombres-lista">ESMERALDA MUÑIZ ÁLVAREZ<br />SAÚL HERNÁNDEZ GUTIÉRREZ</div>
 
-    <div class="tarjeta">
-      <h3>Código de Vestimenta</h3>
-      <p>Formal / Etiqueta rigurosa</p>
-    </div>
+      <div class="fecha-grid">
+        <div>SÁBADO</div>
+        <div style="font-size:1.5rem;color:var(--vino);">05</div>
+        <div>JULIO</div>
+      </div>
 
-    <div class="tarjeta">
-      <h3>Confirmar Asistencia</h3>
-      <p>Por favor confirma antes del 1 de noviembre.</p>
-      <!-- Cambia 5219610000000 por tu número con lada de México (521 + 10 dígitos) -->
-      <a href="https://wa.me/5219610000000?text=¡Hola!%20Confirmo%20mi%20asistencia%20a%20los%20XV%20años%20de%20Valeria." target="_blank" class="btn btn-whatsapp">Confirmar por WhatsApp</a>
-    </div>
-  </div>
+      <div class="contador-box">
+        <h3>¿Cuánto Falta?</h3>
+        <div class="reloj" id="reloj">
+          <div><strong id="dias">00</strong><span>DÍAS</span></div>
+          <div><strong id="horas">00</strong><span>HORAS</span></div>
+          <div><strong id="minutos">00</strong><span>MINUTOS</span></div>
+          <div><strong id="segundos">00</strong><span>SEGUNDOS</span></div>
+        </div>
+      </div>
+
+      <div style="margin-top:22px;">
+        <div class="titulo-cursiva">Agenda Este Gran Día</div>
+        <p>Para que no olvides acompañarme en este momento inolvidable.</p>
+        <button class="btn" onclick="descargarCalendario()">AGENDAR EN CALENDARIO</button>
+      </div>
+    </section>
+
+    <!-- Ceremonia y Recepción -->
+    <section class="seccion">
+      <div class="bloque-evento">
+        <h4>Ceremonia</h4>
+        <p><strong>Parroquia San Luis Obispo</strong></p>
+        <p style="font-size:0.95rem;">4:00 P. M.</p>
+        <a class="btn" target="_blank" href="https://maps.google.com/?q=Parroquia+San+Luis+Obispo">VER UBICACIÓN</a>
+      </div>
+
+      <div class="bloque-evento">
+        <h4>Recepción</h4>
+        <p><strong>Jardín &amp; Salón Rancho Caballerizas</strong></p>
+        <p style="font-size:0.95rem;">5:30 P. M.</p>
+        <a class="btn" target="_blank" href="https://maps.google.com/?q=Tuxtla+Gutierrez+Chiapas">VER UBICACIÓN</a>
+      </div>
+    </section>
+
+    <!-- Confirmación, Hashtag, Regalo y Vestimenta -->
+    <section class="seccion">
+      <div class="titulo-cursiva">Confirmación</div>
+      <p>Nos encantará saber que nos acompañarás. Confirma tu asistencia.</p>
+      <a class="btn" target="_blank" href="https://wa.me/5219610000000?text=Hola!%20Confirmo%20mi%20asistencia%20a%20los%20XV%20años.">SÍ ASISTIRÉ</a>
+
+      <div style="margin-top:24px;">
+        <p style="font-family:'Cinzel',serif;font-size:0.85rem;">DURANTE EL EVENTO UTILIZA EL HASHTAG</p>
+        <div class="hashtag">#MISXVALISSON</div>
+      </div>
+
+      <div style="margin-top:24px;">
+        <div class="titulo-cursiva">Sugerencia de regalo</div>
+        <p>Tu presencia es el mejor regalo, pero si deseas tener un detalle puedes obsequiarlo en sobre.</p>
+      </div>
+
+      <div style="margin-top:22px;">
+        <div class="titulo-cursiva">Código de Vestimenta</div>
+        <p style="font-family:'Cinzel',serif;letter-spacing:2px;">FORMAL</p>
+      </div>
+    </section>
+
+    <!-- Cierre -->
+    <section class="cierre">
+      <div class="ovalo">
+        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80" alt="Cierre" />
+      </div>
+      <p>Tu presencia hará este día aún más especial. ¡Nos vemos pronto!</p>
+      <div class="grande">¡Te esperamos!</div>
+    </section>
+  </main>
 
   <script>
-    // Función para quitar la pantalla de inicio
-    function abrirInvitacion() {
-      document.getElementById('portada').classList.add('oculto');
-    }
+    const fechaEvento = new Date("2027-07-05T16:00:00").getTime();
+    setInterval(() => {
+      const diff = fechaEvento - Date.now();
+      if (diff <= 0) return;
+      document.getElementById("dias").textContent = String(Math.floor(diff / 86400000)).padStart(2, "0");
+      document.getElementById("horas").textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, "0");
+      document.getElementById("minutos").textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0");
+      document.getElementById("segundos").textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, "0");
+    }, 1000);
 
-    // Configura aquí la fecha del evento (Mes en inglés, día, año y hora)
-    const fechaEvento = new Date("Nov 20, 2027 20:00:00").getTime();
-
-    const intervalo = setInterval(() => {
-      const ahora = new Date().getTime();
-      const distancia = fechaEvento - ahora;
-
-      if (distancia < 0) {
-        clearInterval(intervalo);
-        document.getElementById("reloj").innerHTML = "<strong>¡Hoy es el gran día!</strong>";
+    let reproduciendo = false;
+    function toggleAudio() {
+      const audio = document.getElementById("audioFondo");
+      const btn = document.getElementById("btnAudio");
+      if (!audio.src) {
+        reproduciendo = !reproduciendo;
+        btn.textContent = reproduciendo ? "❚❚" : "♥";
         return;
       }
+      if (audio.paused) {
+        audio.play();
+        btn.textContent = "❚❚";
+      } else {
+        audio.pause();
+        btn.textContent = "♥";
+      }
+    }
 
-      document.getElementById("dias").innerText = Math.floor(distancia / (1000 * 60 * 60 * 24));
-      document.getElementById("horas").innerText = Math.floor((distancia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-      document.getElementById("minutos").innerText = Math.floor((distancia % (1000 * 60 * 60)) / (1000 * 60));
-      document.getElementById("segundos").innerText = Math.floor((distancia % (1000 * 60)) / 1000);
-    }, 1000);
+    function descargarCalendario() {
+      const ics = [
+        "BEGIN:VCALENDAR",
+        "VERSION:200",
+        "BEGIN:VEVENT",
+        "DTSTART:20270705T160000",
+        "DTEND:20270705T230000",
+        "SUMMARY:Mis XV Años - Alisson",
+        "LOCATION:Parroquia San Luis Obispo",
+        "END:VEVENT",
+        "END:VCALENDAR"
+      ].join("\r\n");
+      const blob = new Blob([ics], { type: "text/calendar" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "xv-anos.ics";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
   </script>
 </body>
 </html>
