@@ -3,47 +3,91 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mis XV Años - Alisson</title>
+  <title>Mis XV Años - Abril Guadalupe</title>
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --vino: #7a1419;
-      --vino-oscuro: #4e0b0e;
-      --oro: #c59b43;
-      --crema: #fbf8f3;
+      --morado: #6d597a;
+      --morado-oscuro: #4a3b54;
+      --morado-claro: #b8a9c9;
+      --oro: #c7a354;
+      --crema: #faf7fc;
       --papel: #ffffff;
-      --texto: #3c2a29;
+      --texto: #3a3142;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      background: #1b1414;
+      background: #241e2b;
       font-family: 'Cormorant Garamond', serif;
       color: var(--texto);
       display: flex;
       justify-content: center;
-      padding: 0;
+      overflow-x: hidden;
     }
     .invitacion {
       width: 100%;
       max-width: 480px;
-      background: var(--crema);
-      box-shadow: 0 12px 40px rgba(0,0,0,0.45);
+      background: linear-gradient(180deg, #fdfbff 0%, var(--crema) 50%, #f3edf7 100%);
+      box-shadow: 0 14px 45px rgba(0, 0, 0, 0.45);
+      position: relative;
       overflow: hidden;
     }
+
+    /* Destellos suaves de fondo */
+    .destellos {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 20;
+    }
+    .destello {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fff6dc 0%, rgba(199,163,84,0) 70%);
+      animation: flotarDestello linear infinite;
+      opacity: 0;
+    }
+    @keyframes flotarDestello {
+      0% { transform: translateY(105vh) scale(0.4); opacity: 0; }
+      20% { opacity: 0.85; }
+      85% { opacity: 0.65; }
+      100% { transform: translateY(-10vh) scale(1.3); opacity: 0; }
+    }
+
+    /* Animación de entrada al hacer scroll */
+    .revelar {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .revelar.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
     .seccion {
-      padding: 28px 22px;
+      padding: 30px 22px;
       text-align: center;
       position: relative;
-      border-bottom: 1px solid rgba(197, 155, 67, 0.25);
+      border-bottom: 1px solid rgba(109, 89, 122, 0.18);
     }
     .marco-foto {
       width: 230px;
-      height: 290px;
+      height: 285px;
       margin: 0 auto 16px;
-      border-radius: 130px 130px 16px 16px;
-      border: 4px solid var(--oro);
+      border-radius: 130px 130px 18px 18px;
+      border: 3px solid var(--oro);
+      box-shadow: 0 10px 25px rgba(74, 59, 84, 0.22);
       overflow: hidden;
-      background: #e8dfd3;
+      background: #e9e1f0;
+      animation: respiro 4.5s ease-in-out infinite;
+    }
+    @keyframes respiro {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
     }
     .marco-foto img, .ovalo img {
       width: 100%;
@@ -52,35 +96,51 @@
       display: block;
     }
     .liston {
-      background: linear-gradient(90deg, var(--vino-oscuro), var(--vino), var(--vino-oscuro));
-      color: #f6e7c1;
+      background: linear-gradient(90deg, var(--morado-oscuro), var(--morado), var(--morado-oscuro));
+      color: #f8eed4;
       font-family: 'Cinzel', serif;
       letter-spacing: 3px;
       padding: 10px 14px;
-      font-size: 1.05rem;
-      border-top: 2px solid var(--oro);
-      border-bottom: 2px solid var(--oro);
+      font-size: 1rem;
+      border-top: 1.5px solid var(--oro);
+      border-bottom: 1.5px solid var(--oro);
+      position: relative;
+      overflow: hidden;
+    }
+    .liston::after {
+      content: "";
+      position: absolute;
+      top: 0; left: -120%;
+      width: 60%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+      animation: brilloListon 4s ease-in-out infinite;
+    }
+    @keyframes brilloListon {
+      0%, 65% { left: -120%; }
+      100% { left: 160%; }
     }
     .nombre-xv {
       font-family: 'Great Vibes', cursive;
-      font-size: 3.6rem;
-      color: var(--vino);
-      line-height: 1.05;
-      margin: 10px 0 6px;
+      font-size: 3.1rem;
+      color: var(--morado-oscuro);
+      line-height: 1.08;
+      margin: 12px 0 6px;
+      text-shadow: 0 2px 10px rgba(109, 89, 122, 0.14);
     }
-    .ilustracion-banner {
-      margin: 14px auto;
-      padding: 18px 14px;
-      border-radius: 16px;
-      background: radial-gradient(circle at top, #fffdf9, #f2e8da);
-      border: 1px solid rgba(197, 155, 67, 0.45);
+    .adorno-oro {
+      color: var(--oro);
+      letter-spacing: 6px;
+      font-size: 0.95rem;
+      margin: 6px 0 12px;
     }
+
     .reproductor {
       margin-top: 14px;
-      background: var(--vino);
+      background: linear-gradient(135deg, var(--morado), var(--morado-oscuro));
       color: #fff;
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 14px 16px;
+      box-shadow: 0 8px 20px rgba(74, 59, 84, 0.25);
     }
     .reproductor-fila {
       display: flex;
@@ -92,67 +152,80 @@
       width: 44px;
       height: 44px;
       border-radius: 50%;
-      border: none;
+      border: 2px solid #f8eed4;
       background: var(--oro);
       color: #fff;
-      font-size: 1.1rem;
+      font-size: 1.15rem;
       cursor: pointer;
       flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+    .btn-play.girando {
+      animation: latido 1.4s infinite;
+    }
+    @keyframes latido {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
     }
     .barra {
       flex: 1;
-      height: 5px;
-      background: rgba(255,255,255,0.28);
+      height: 6px;
+      background: rgba(255,255,255,0.25);
       border-radius: 999px;
       overflow: hidden;
     }
     .progreso {
-      width: 32%;
+      width: 35%;
       height: 100%;
-      background: #f6e7c1;
+      background: linear-gradient(90deg, #f8eed4, var(--morado-claro));
       transition: width 0.4s linear;
     }
+
     .cita {
       font-style: italic;
       font-size: 1.15rem;
-      line-height: 1.5;
-      margin: 16px 0;
+      line-height: 1.55;
+      margin: 18px 0 4px;
     }
     .titulo-cursiva {
       font-family: 'Great Vibes', cursive;
-      font-size: 2.5rem;
-      color: var(--vino);
+      font-size: 2.55rem;
+      color: var(--morado);
       margin-bottom: 4px;
+      font-weight: normal;
     }
     .nombres-lista {
       font-family: 'Cinzel', serif;
-      font-size: 0.92rem;
-      letter-spacing: 1.5px;
-      line-height: 1.7;
+      font-size: 0.9rem;
+      letter-spacing: 1.2px;
+      line-height: 1.8;
     }
+
     .fecha-grid {
       display: grid;
       grid-template-columns: 1fr auto 1fr;
       align-items: center;
       gap: 10px;
-      margin: 16px 0;
+      margin: 20px 0;
       padding: 12px 0;
-      border-top: 1px solid var(--oro);
-      border-bottom: 1px solid var(--oro);
+      border-top: 1px solid rgba(199, 163, 84, 0.7);
+      border-bottom: 1px solid rgba(199, 163, 84, 0.7);
       font-family: 'Cinzel', serif;
       font-weight: 600;
+      color: var(--morado-oscuro);
     }
     .contador-box {
-      background: linear-gradient(180deg, var(--vino), var(--vino-oscuro));
+      background: linear-gradient(160deg, var(--morado), var(--morado-oscuro));
       color: #fff;
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 18px 12px;
       margin-top: 14px;
+      border: 1px solid rgba(248, 238, 212, 0.45);
     }
     .contador-box h3 {
       font-family: 'Great Vibes', cursive;
-      font-size: 2.3rem;
-      color: #f6e7c1;
+      font-size: 2.35rem;
+      color: #f8eed4;
       font-weight: normal;
       margin-bottom: 8px;
     }
@@ -162,79 +235,88 @@
       gap: 6px;
       font-family: 'Cinzel', serif;
     }
-    .reloj strong { display: block; font-size: 1.45rem; }
-    .reloj span { font-size: 0.68rem; letter-spacing: 1px; opacity: 0.9; }
+    .reloj > div {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      padding: 8px 4px;
+    }
+    .reloj strong { display: block; font-size: 1.35rem; color: #fff6dc; }
+    .reloj span { font-size: 0.65rem; letter-spacing: 1px; opacity: 0.92; }
+
     .btn {
       display: inline-block;
       margin-top: 12px;
       padding: 10px 22px;
       border-radius: 999px;
-      background: var(--vino);
-      color: #fff;
+      background: linear-gradient(90deg, var(--morado), var(--morado-oscuro));
+      color: #fff6dc;
       text-decoration: none;
       font-family: 'Cinzel', serif;
       font-size: 0.8rem;
-      letter-spacing: 1.5px;
-      border: none;
+      letter-spacing: 1.4px;
+      border: 1px solid rgba(199, 163, 84, 0.7);
       cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
+    .btn:active { transform: scale(0.96); }
+
     .bloque-evento {
-      margin: 18px 0;
-      padding: 16px;
+      margin: 16px 0;
+      padding: 18px 16px;
       background: var(--papel);
-      border-radius: 14px;
-      border: 1px solid rgba(197, 155, 67, 0.35);
+      border-radius: 16px;
+      border: 1px solid rgba(109, 89, 122, 0.25);
+      box-shadow: 0 6px 18px rgba(74, 59, 84, 0.08);
     }
     .bloque-evento h4 {
       font-family: 'Cinzel', serif;
-      color: var(--vino);
-      font-size: 1.05rem;
+      color: var(--morado);
+      font-size: 1.08rem;
       margin-bottom: 6px;
     }
     .hashtag {
       font-family: 'Cinzel', serif;
-      color: var(--vino);
+      color: var(--morado-oscuro);
       font-weight: 700;
       font-size: 1.15rem;
       margin-top: 8px;
     }
     .cierre {
-      background: radial-gradient(circle at center, #691015, #2b0709);
+      background: radial-gradient(circle at top, var(--morado), #2c2135);
       color: #fff;
-      padding: 34px 20px;
+      padding: 36px 20px;
+      text-align: center;
     }
     .ovalo {
-      width: 240px;
-      height: 310px;
+      width: 230px;
+      height: 295px;
       margin: 0 auto 18px;
       border-radius: 50%;
-      border: 4px solid var(--oro);
+      border: 3px solid var(--oro);
       overflow: hidden;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
     }
-    .cierre p { font-style: italic; font-size: 1.15rem; }
+    .cierre p { font-style: italic; font-size: 1.15rem; color: #f6effc; }
     .cierre .grande {
       font-family: 'Great Vibes', cursive;
       font-size: 3rem;
-      color: #f6e7c1;
+      color: #f8eed4;
       margin-top: 6px;
     }
   </style>
 </head>
 <body>
+  <div class="destellos" id="destellos"></div>
+
   <main class="invitacion">
     <!-- Portada -->
-    <section class="seccion">
+    <section class="seccion revelar visible">
       <div class="marco-foto">
-        <!-- Reemplaza src por la URL o ruta de la foto de la quinceañera -->
-        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80" alt="Quinceañera" />
+        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80" alt="Abril Guadalupe" />
       </div>
       <div class="liston">MIS XV AÑOS</div>
-      <h1 class="nombre-xv">Alisson</h1>
-
-      <div class="ilustracion-banner">
-        <p style="font-family:'Cinzel',serif;font-size:0.85rem;color:var(--vino);">🌹 CHARRO • ROSAS • DORADO 🌹</p>
-        <p style="font-size:0.95rem;margin-top:6px;">Cambia esta imagen por tu ilustración en PNG transparente en GitHub.</p>
-      </div>
+      <h1 class="nombre-xv">Abril Guadalupe Lopez Gomes</h1>
+      <div class="adorno-oro">✦ ✿ ✦</div>
 
       <div class="reproductor">
         <p style="font-size:0.95rem;">Presiona el ♥ para reproducir la canción</p>
@@ -242,27 +324,33 @@
           <button class="btn-play" id="btnAudio" onclick="toggleAudio()">♥</button>
           <div class="barra"><div class="progreso" id="progresoAudio"></div></div>
         </div>
-        <!-- Agrega aquí un archivo MP3 subido a tu repo, ej: src="cancion.mp3" -->
         <audio id="audioFondo" loop></audio>
       </div>
 
       <p class="cita">
-        “Hace quince años mis padres daban gracias a Dios por mí. Hoy doy gracias a Dios por ellos, por mi hermano y mi familia, por cuidarme y hacerme sentir tan amada.”
+        “Con la ilusión de mis quince años y el corazón lleno de gratitud, quiero compartir contigo este día tan especial.”
       </p>
     </section>
 
-    <!-- Padres y Padrinos -->
-    <section class="seccion">
-      <div class="titulo-cursiva">Mis Padres</div>
-      <div class="nombres-lista">PAOLA MUÑIZ ÁLVAREZ<br />LUCIO SÁNCHEZ GUTIÉRREZ</div>
+    <!-- Papás y Padrinos -->
+    <section class="seccion revelar">
+      <div class="titulo-cursiva">Mis Papás</div>
+      <div class="nombres-lista">
+        Rodolfo Lopez Ramos<br />
+        Martha Elena Gómez Jiménez
+      </div>
 
-      <div class="titulo-cursiva" style="margin-top:20px;">Mis Padrinos</div>
-      <div class="nombres-lista">ESMERALDA MUÑIZ ÁLVAREZ<br />SAÚL HERNÁNDEZ GUTIÉRREZ</div>
+      <div class="titulo-cursiva" style="margin-top:22px;">Mis Padrinos</div>
+      <div class="nombres-lista">
+        Alexis Octavio nucamendi Pérez<br />
+        Jhoana Guadalupe Alonso Vicente<br />
+        Silvia magnolia Gómez Jiménez
+      </div>
 
       <div class="fecha-grid">
         <div>SÁBADO</div>
-        <div style="font-size:1.5rem;color:var(--vino);">05</div>
-        <div>JULIO</div>
+        <div style="font-size:1.5rem;color:var(--morado);">03</div>
+        <div>ABRIL • 2027</div>
       </div>
 
       <div class="contador-box">
@@ -270,49 +358,49 @@
         <div class="reloj" id="reloj">
           <div><strong id="dias">00</strong><span>DÍAS</span></div>
           <div><strong id="horas">00</strong><span>HORAS</span></div>
-          <div><strong id="minutos">00</strong><span>MINUTOS</span></div>
-          <div><strong id="segundos">00</strong><span>SEGUNDOS</span></div>
+          <div><strong id="minutos">00</strong><span>MIN</span></div>
+          <div><strong id="segundos">00</strong><span>SEG</span></div>
         </div>
       </div>
 
       <div style="margin-top:22px;">
         <div class="titulo-cursiva">Agenda Este Gran Día</div>
-        <p>Para que no olvides acompañarme en este momento inolvidable.</p>
+        <p>Guarda la fecha para acompañarme en mis XV años.</p>
         <button class="btn" onclick="descargarCalendario()">AGENDAR EN CALENDARIO</button>
       </div>
     </section>
 
     <!-- Ceremonia y Recepción -->
-    <section class="seccion">
+    <section class="seccion revelar">
       <div class="bloque-evento">
-        <h4>Ceremonia</h4>
-        <p><strong>Parroquia San Luis Obispo</strong></p>
-        <p style="font-size:0.95rem;">4:00 P. M.</p>
-        <a class="btn" target="_blank" href="https://maps.google.com/?q=Parroquia+San+Luis+Obispo">VER UBICACIÓN</a>
+        <h4>Ceremonia Religiosa (Misa)</h4>
+        <p><strong>Capilla de Nuestra Señora de Guadalupe</strong></p>
+        <p style="font-size:0.98rem;">Colonia Guadalupe Victoria • 12:00 del día</p>
+        <a class="btn" target="_blank" href="https://maps.google.com/?q=Capilla+Nuestra+Senora+de+Guadalupe+Guadalupe+Victoria+Tuxtla+Gutierrez">VER UBICACIÓN</a>
       </div>
 
       <div class="bloque-evento">
         <h4>Recepción</h4>
-        <p><strong>Jardín &amp; Salón Rancho Caballerizas</strong></p>
-        <p style="font-size:0.95rem;">5:30 P. M.</p>
-        <a class="btn" target="_blank" href="https://maps.google.com/?q=Tuxtla+Gutierrez+Chiapas">VER UBICACIÓN</a>
+        <p><strong>Salón de Fiestas Mari</strong></p>
+        <p style="font-size:0.98rem;">Colonia Guadalupe Victoria • Al término de la misa</p>
+        <a class="btn" target="_blank" href="https://maps.google.com/?q=Colonia+Guadalupe+Victoria+Tuxtla+Gutierrez+Chiapas">VER UBICACIÓN</a>
       </div>
     </section>
 
     <!-- Confirmación, Hashtag, Regalo y Vestimenta -->
-    <section class="seccion">
+    <section class="seccion revelar">
       <div class="titulo-cursiva">Confirmación</div>
-      <p>Nos encantará saber que nos acompañarás. Confirma tu asistencia.</p>
-      <a class="btn" target="_blank" href="https://wa.me/5219610000000?text=Hola!%20Confirmo%20mi%20asistencia%20a%20los%20XV%20años.">SÍ ASISTIRÉ</a>
+      <p>Nos encantará contar con tu presencia. Confirma por WhatsApp.</p>
+      <a class="btn" target="_blank" href="https://wa.me/5219610000000?text=Hola!%20Confirmo%20mi%20asistencia%20a%20los%20XV%20a%C3%B1os%20de%20Abril%20Guadalupe.">SÍ ASISTIRÉ</a>
 
       <div style="margin-top:24px;">
-        <p style="font-family:'Cinzel',serif;font-size:0.85rem;">DURANTE EL EVENTO UTILIZA EL HASHTAG</p>
-        <div class="hashtag">#MISXVALISSON</div>
+        <p style="font-family:'Cinzel',serif;font-size:0.82rem;letter-spacing:1px;">HASHTAG DEL EVENTO</p>
+        <div class="hashtag">#MISXVABRIL</div>
       </div>
 
       <div style="margin-top:24px;">
-        <div class="titulo-cursiva">Sugerencia de regalo</div>
-        <p>Tu presencia es el mejor regalo, pero si deseas tener un detalle puedes obsequiarlo en sobre.</p>
+        <div class="titulo-cursiva">Sugerencia de Regalo</div>
+        <p>Tu compañía es nuestro mayor regalo; si deseas tener un detalle, será en sobre.</p>
       </div>
 
       <div style="margin-top:22px;">
@@ -322,17 +410,18 @@
     </section>
 
     <!-- Cierre -->
-    <section class="cierre">
+    <section class="cierre revelar">
       <div class="ovalo">
-        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80" alt="Cierre" />
+        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80" alt="Cierre Abril" />
       </div>
-      <p>Tu presencia hará este día aún más especial. ¡Nos vemos pronto!</p>
+      <p>Gracias por ser parte de este capítulo tan especial en mi vida.</p>
       <div class="grande">¡Te esperamos!</div>
     </section>
   </main>
 
   <script>
-    const fechaEvento = new Date("2027-07-05T16:00:00").getTime();
+    // Cuenta regresiva al 3 de abril de 2027 a las 12:00 PM
+    const fechaEvento = new Date("2027-04-03T12:00:00").getTime();
     setInterval(() => {
       const diff = fechaEvento - Date.now();
       if (diff <= 0) return;
@@ -342,33 +431,57 @@
       document.getElementById("segundos").textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, "0");
     }, 1000);
 
-    let reproduciendo = false;
+    // Animaciones al desplazarse
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) entry.target.classList.add("visible");
+      });
+    }, { threshold: 0.14 });
+    document.querySelectorAll(".revelar").forEach((el) => obs.observe(el));
+
+    // Destellos dorados suaves
+    const destellosCont = document.getElementById("destellos");
+    for (let i = 0; i < 16; i++) {
+      const d = document.createElement("span");
+      d.className = "destello";
+      d.style.left = Math.random() * 100 + "%";
+      d.style.animationDuration = (7 + Math.random() * 7) + "s";
+      d.style.animationDelay = (Math.random() * 6) + "s";
+      destellosCont.appendChild(d);
+    }
+
+    // Reproductor (conecta un MP3 en audioFondo.src cuando lo subas a GitHub)
+    let simulando = false;
     function toggleAudio() {
       const audio = document.getElementById("audioFondo");
       const btn = document.getElementById("btnAudio");
       if (!audio.src) {
-        reproduciendo = !reproduciendo;
-        btn.textContent = reproduciendo ? "❚❚" : "♥";
+        simulando = !simulando;
+        btn.classList.toggle("girando", simulando);
+        btn.textContent = simulando ? "❚❚" : "♥";
         return;
       }
       if (audio.paused) {
         audio.play();
+        btn.classList.add("girando");
         btn.textContent = "❚❚";
       } else {
         audio.pause();
+        btn.classList.remove("girando");
         btn.textContent = "♥";
       }
     }
 
+    // Descargar evento al calendario
     function descargarCalendario() {
       const ics = [
         "BEGIN:VCALENDAR",
-        "VERSION:200",
+        "VERSION:2.0",
         "BEGIN:VEVENT",
-        "DTSTART:20270705T160000",
-        "DTEND:20270705T230000",
-        "SUMMARY:Mis XV Años - Alisson",
-        "LOCATION:Parroquia San Luis Obispo",
+        "DTSTART:20270403T120000",
+        "DTEND:20270403T220000",
+        "SUMMARY:Mis XV Años - Abril Guadalupe Lopez Gomes",
+        "LOCATION:Capilla de Nuestra Señora de Guadalupe, Col. Guadalupe Victoria",
         "END:VEVENT",
         "END:VCALENDAR"
       ].join("\r\n");
@@ -376,7 +489,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "xv-anos.ics";
+      a.download = "xv-abril-guadalupe.ics";
       a.click();
       URL.revokeObjectURL(url);
     }
