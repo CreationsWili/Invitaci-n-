@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <meta name="theme-color" content="#462b5e">
 <title>Mis XV Años - Abril Guadalupe</title>
 
@@ -29,26 +29,27 @@
   padding: 0;
 }
 
-html {
+html, body {
+  width: 100%;
+  max-width: 100vw;
+  overflow-x: hidden;
   scroll-behavior: smooth;
-}
-
-body {
   background: #21152a;
   font-family: 'Cormorant Garamond', serif;
   color: var(--texto);
-  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
 }
 
 button {
   font-family: inherit;
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .invitacion {
   width: 100%;
   max-width: 480px;
-  margin: auto;
+  margin: 0 auto;
   background: var(--blanco);
   overflow: hidden;
   position: relative;
@@ -58,20 +59,42 @@ button {
 .seccion {
   position: relative;
   text-align: center;
-  padding: 40px 24px;
+  padding: 44px 20px;
   overflow: hidden;
 }
 
-/* ANIMACIONES AL DESPLAZARSE (COMO EN EL VIDEO) */
+/* ENTRADAS SUAVES AL SCROLL (SIN TEMBLOR) */
 .revelar {
   opacity: 0;
-  transform: translateY(36px) scale(0.97);
-  transition: opacity 0.9s cubic-bezier(.22,.61,.36,1), transform 0.9s cubic-bezier(.22,.61,.36,1);
+  transform: translate3d(0, 26px, 0);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
 }
 
 .revelar.visible {
   opacity: 1;
-  transform: translateY(0) scale(1);
+  transform: translate3d(0, 0, 0);
+}
+
+/* ANIMACIONES AISLADAS EN CONTENEDORES */
+.anim-latido {
+  display: inline-block;
+  will-change: transform;
+  animation: latidoSeguro 2.4s ease-in-out infinite;
+}
+
+.anim-flotar {
+  will-change: transform;
+  animation: flotarSeguro 5.5s ease-in-out infinite;
+}
+
+@keyframes latidoSeguro {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(0, 0, 0) scale(1.045); }
+}
+
+@keyframes flotarSeguro {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -6px, 0); }
 }
 
 /* PORTADA DE APERTURA */
@@ -87,7 +110,7 @@ button {
   background:
     radial-gradient(circle at 50% 15%, #ffffff35, transparent 45%),
     linear-gradient(160deg, var(--lila), var(--lila-sombra) 65%, var(--lila-oscuro));
-  transition: opacity 0.6s ease, visibility 0.6s ease;
+  transition: opacity 0.45s ease, visibility 0.45s ease;
 }
 
 #sobrePortada.oculto {
@@ -100,7 +123,7 @@ button {
   width: 100%;
   max-width: 360px;
   padding: 40px 24px;
-  background: #462b5eeb;
+  background: #462b5ef2;
   border: 2px solid var(--oro);
   outline: 1px solid #f6e2a655;
   outline-offset: 6px;
@@ -135,85 +158,74 @@ button {
   background: linear-gradient(90deg, var(--lila-sombra), var(--lila-medio));
   font: 600 11px 'Cinzel', serif;
   letter-spacing: 2px;
-  animation: latido 2s infinite;
 }
 
-@keyframes latido {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.06); }
-}
-
-@keyframes flotarSuave {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-6px); }
-}
-
-/* DECORACIONES DESBORDADAS EN ESQUINAS (COMO EN EL VIDEO) */
+/* DECORACIONES EN ESQUINAS / COSTADOS (MÁS GRANDES Y SIN INVADIR TEXTO) */
 .flores-esquina {
   position: absolute;
-  width: 165px;
+  width: 195px;
   height: auto;
   object-fit: contain;
   pointer-events: none;
   z-index: 1;
-  filter: drop-shadow(0 4px 10px #462b5e22);
 }
 
 .esquina-top-izq {
-  top: -32px;
-  left: -38px;
+  top: -36px;
+  left: -58px;
 }
 
 .esquina-top-der {
-  top: -32px;
-  right: -38px;
+  top: -36px;
+  right: -58px;
   transform: scaleX(-1);
 }
 
 .esquina-mid-izq {
-  top: 25px;
-  left: -58px;
-  width: 175px;
-  transform: rotate(-18deg);
+  top: 18px;
+  left: -76px;
+  width: 205px;
+  transform: rotate(-14deg);
 }
 
 .esquina-mid-der {
-  top: 25px;
-  right: -58px;
-  width: 175px;
-  transform: scaleX(-1) rotate(-18deg);
+  top: 18px;
+  right: -76px;
+  width: 205px;
+  transform: scaleX(-1) rotate(-14deg);
 }
 
 .esquina-bot-izq {
-  bottom: -26px;
-  left: -38px;
+  bottom: -36px;
+  left: -62px;
   transform: scaleY(-1);
 }
 
 .esquina-bot-der {
-  bottom: -26px;
-  right: -38px;
+  bottom: -36px;
+  right: -62px;
   transform: scale(-1);
 }
 
-/* HERO / PORTADA PRINCIPAL CON ARCO */
+/* HERO / PORTADA PRINCIPAL */
 .hero {
-  padding: 46px 20px 10px;
+  padding: 50px 18px 14px;
   background: radial-gradient(circle at 50% 0%, #c9a6f040, transparent 58%), var(--blanco);
 }
 
 .hero-sub {
   position: relative;
-  z-index: 2;
+  z-index: 3;
   font: 600 13px 'Cinzel', serif;
   letter-spacing: 3px;
   color: var(--lila-sombra);
   margin-bottom: 18px;
+  padding: 0 28px;
 }
 
 .marco-arco {
   position: relative;
-  z-index: 2;
+  z-index: 3;
   width: 265px;
   height: 315px;
   margin: 0 auto;
@@ -232,12 +244,11 @@ button {
   display: block;
 }
 
-/* LISTÓN SUPERPUESTO EN LA BASE DEL ARCO */
 .liston {
   position: relative;
-  z-index: 3;
+  z-index: 4;
   width: 96%;
-  margin: -22px auto 6px;
+  margin: -22px auto 8px;
   padding: 12px 12px;
   color: var(--oro-claro);
   background: linear-gradient(
@@ -253,23 +264,23 @@ button {
   font: 700 16px 'Cinzel', serif;
   letter-spacing: 3px;
   clip-path: polygon(0 0, 100% 0, 95% 50%, 100% 100%, 0 100%, 5% 50%);
-  box-shadow: 0 6px 18px #462b5e40;
 }
 
 .nombre {
   position: relative;
-  z-index: 2;
+  z-index: 3;
   font: 4rem 'Great Vibes', cursive;
   line-height: 1.15;
   color: var(--lila-oscuro);
   margin: 12px 0 6px;
 }
 
-/* ILUSTRACIÓN VAQUERA PRINCIPAL */
+/* ILUSTRACIÓN PRINCIPAL (SIN ANIMACIÓN DE ESCALA/TEMBLOR EN MÓVIL) */
 .ilustracion-wrap {
-  padding: 10px 0 0;
+  padding: 8px 0 0;
   background: var(--blanco);
   position: relative;
+  z-index: 2;
 }
 
 .ilustracion-principal {
@@ -279,18 +290,19 @@ button {
   display: block;
   margin: 0 auto;
   object-fit: contain;
-  animation: flotarSuave 6s ease-in-out infinite;
 }
 
-/* BARRA DE MÚSICA (ESTILO VIDEO) */
+/* REPRODUCTOR */
 .reproductor {
   width: 100%;
   background: linear-gradient(120deg, var(--lila-sombra), var(--lila-oscuro));
-  padding: 18px 22px 22px;
+  padding: 18px 20px 22px;
   color: white;
   border-top: 2px solid var(--oro);
   border-bottom: 2px solid var(--oro);
   text-align: center;
+  position: relative;
+  z-index: 3;
 }
 
 .estado-audio {
@@ -340,30 +352,30 @@ button {
   display: flex;
   align-items: center;
   justify-content: center;
-  animation: latido 2.2s infinite;
-}
-
-/* FRASE */
-.cita {
-  font-size: 20px;
-  line-height: 1.55;
-  font-style: italic;
-  max-width: 350px;
-  margin: 0 auto;
-  color: var(--texto);
-  position: relative;
-  z-index: 2;
 }
 
 /* PAPÁS Y PADRINOS */
 .familia {
-  padding: 55px 24px 50px;
+  padding: 64px 20px 56px;
   background: var(--blanco);
 }
 
 .contenido-familia {
   position: relative;
-  z-index: 2;
+  z-index: 3;
+  max-width: 315px;
+  margin: 0 auto;
+}
+
+.cita {
+  font-size: 19px;
+  line-height: 1.55;
+  font-style: italic;
+  margin: 0 auto 34px;
+  color: var(--texto);
+  background: rgba(255, 253, 249, 0.86);
+  border-radius: 14px;
+  padding: 6px 8px;
 }
 
 .titulo-cursiva {
@@ -379,10 +391,10 @@ button {
 }
 
 .separador-floral {
-  width: 125px;
+  width: 170px;
   height: auto;
   object-fit: contain;
-  margin: 18px auto;
+  margin: 20px auto;
   display: block;
 }
 
@@ -390,6 +402,7 @@ button {
 .fecha-bloque {
   padding: 26px 18px 28px;
   background: var(--blanco);
+  text-align: center;
 }
 
 .fecha-texto {
@@ -408,7 +421,7 @@ button {
   margin: 0 6px;
 }
 
-/* CONTADOR EN FRANJA SÓLIDA (COMO EN EL VIDEO) */
+/* CONTADOR */
 .contador-banda {
   background: linear-gradient(125deg, var(--lila-oscuro), var(--lila-sombra));
   color: white;
@@ -455,31 +468,32 @@ button {
   margin-top: -16px;
 }
 
-/* AGENDA: CEREMONIA & RECEPCIÓN */
+/* AGENDA */
 .agenda {
-  padding: 50px 24px;
+  padding: 54px 20px;
   background: var(--blanco);
   position: relative;
 }
 
-/* CABALLO DESBORDADO A LA IZQUIERDA (EXACTO COMO EL VIDEO) */
 .caballo-lateral {
   position: absolute;
-  left: -38px;
-  top: 52px;
-  width: 150px;
+  left: -42px;
+  top: 56px;
+  width: 155px;
   height: auto;
   object-fit: contain;
   pointer-events: none;
   z-index: 1;
-  animation: flotarSuave 5.5s ease-in-out infinite;
 }
 
 .evento {
   position: relative;
-  z-index: 2;
-  max-width: 280px;
-  margin: 0 auto 48px;
+  z-index: 3;
+  max-width: 255px;
+  background: rgba(255, 253, 249, 0.88);
+  border-radius: 14px;
+  padding: 8px 10px;
+  margin: 0 auto 44px;
 }
 
 .evento:last-child {
@@ -488,12 +502,12 @@ button {
 
 .evento.ceremonia {
   margin-left: auto;
-  margin-right: 12px;
+  margin-right: 4px;
 }
 
 .evento.recepcion {
   margin-right: auto;
-  margin-left: 12px;
+  margin-left: 4px;
 }
 
 .evento h3 {
@@ -520,21 +534,21 @@ button {
   margin-top: 10px;
 }
 
-/* HERRADURA + HASHTAG + REGALO */
+/* HERRADURA + HASHTAG + REGALO + SOMBRERO */
 .detalles-extra {
-  padding: 25px 24px 48px;
+  padding: 32px 20px 52px;
   background: var(--blanco);
   position: relative;
 }
 
 .herradura-centro {
-  width: 155px;
+  width: 205px;
   height: auto;
   object-fit: contain;
   margin: 0 auto 18px;
   display: block;
   position: relative;
-  z-index: 2;
+  z-index: 3;
 }
 
 .hashtag-sub {
@@ -542,6 +556,8 @@ button {
   letter-spacing: 1px;
   color: var(--texto);
   margin-bottom: 8px;
+  position: relative;
+  z-index: 3;
 }
 
 .hashtag-pill {
@@ -555,40 +571,42 @@ button {
   letter-spacing: 1.5px;
   margin-bottom: 38px;
   position: relative;
-  z-index: 2;
+  z-index: 3;
 }
 
 .texto-seccion {
   font-size: 18px;
   line-height: 1.55;
-  max-width: 310px;
+  max-width: 300px;
   margin: 10px auto 16px;
   position: relative;
-  z-index: 2;
+  z-index: 3;
+  background: rgba(255, 253, 249, 0.86);
+  border-radius: 12px;
+  padding: 4px 8px;
 }
 
 .icono-regalo {
-  width: 105px;
+  width: 120px;
   height: auto;
   object-fit: contain;
   margin: 6px auto 18px;
   display: block;
   position: relative;
-  z-index: 2;
+  z-index: 3;
 }
 
 .sombrero-acento {
-  width: 115px;
+  width: 132px;
   height: auto;
   object-fit: contain;
   margin: 18px auto 0;
   display: block;
   position: relative;
-  z-index: 2;
-  filter: drop-shadow(0 6px 12px #462b5e22);
+  z-index: 3;
 }
 
-/* CIERRE CON FOTO EN ARCO Y TEXTO SUPERPUESTO (COMO EL VIDEO) */
+/* CIERRE */
 .cierre {
   padding: 25px 0 0;
   background: var(--blanco);
@@ -623,29 +641,27 @@ button {
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  padding: 28px 20px 44px;
+  padding: 28px 20px 46px;
   color: white;
 }
 
 .mensaje-final {
   font: italic 18px/1.4 'Cormorant Garamond', serif;
   color: #fffdf9;
-  text-shadow: 0 2px 6px #0009;
   margin-bottom: 6px;
 }
 
 .te-esperamos {
   font: 3.6rem/1.05 'Great Vibes', cursive;
   color: var(--oro-claro);
-  text-shadow: 0 3px 10px #000a;
 }
 
 .flores-pie {
   position: relative;
   z-index: 3;
-  width: 108%;
-  margin-left: -4%;
-  margin-top: -54px;
+  width: 112%;
+  margin-left: -6%;
+  margin-top: -58px;
   display: block;
   object-fit: contain;
   pointer-events: none;
@@ -660,46 +676,46 @@ button {
   text-align: center;
 }
 
-/* DESTELLOS DORADOS */
+/* DESTELLOS VERTICALES FIJOS (SIN REBOTE LATERAL) */
 .destellos {
   position: fixed;
   inset: 0;
   pointer-events: none;
   overflow: hidden;
+  contain: strict;
   z-index: 20;
 }
 
 .destello {
   position: absolute;
-  bottom: -10px;
+  bottom: -12px;
   width: 5px;
   height: 5px;
   background: var(--oro-claro);
   border-radius: 50%;
-  box-shadow: 0 0 10px var(--oro);
-  animation: subir 9s linear infinite;
+  animation: subirVertical 9s linear infinite;
   opacity: 0;
+  will-change: transform, opacity;
 }
 
-@keyframes subir {
+@keyframes subirVertical {
+  0% { transform: translate3d(0, 0, 0); opacity: 0; }
   15% { opacity: 0.85; }
-  100% {
-    transform: translateY(-110vh);
-    opacity: 0;
-  }
+  100% { transform: translate3d(0, -115vh, 0); opacity: 0; }
 }
 
-@media (max-width: 360px) {
-  .nombre { font-size: 3.3rem; }
+@media (max-width: 380px) {
+  .nombre { font-size: 3.35rem; }
   .reloj strong { font-size: 24px; }
   .reloj .bloque-tiempo { min-width: 56px; }
-  .caballo-lateral { width: 120px; left: -32px; }
+  .caballo-lateral { width: 130px; left: -38px; }
+  .flores-esquina { width: 165px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
-    animation-duration: .01ms !important;
-    transition-duration: .01ms !important;
+    animation: none !important;
+    transition: none !important;
     scroll-behavior: auto !important;
   }
 }
@@ -717,9 +733,11 @@ button {
       ABRIL GUADALUPE<br>
       LOPEZ GOMES
     </p>
-    <button class="btn-abrir" onclick="abrirInvitacion()">
-      ABRIR INVITACIÓN
-    </button>
+    <div class="anim-latido">
+      <button class="btn-abrir" onclick="abrirInvitacion()">
+        ABRIR INVITACIÓN
+      </button>
+    </div>
   </div>
 </div>
 
@@ -735,7 +753,6 @@ button {
     <p class="hero-sub">ACOMPÁÑAME A CELEBRAR</p>
 
     <div class="marco-arco">
-      <!-- Usa imagen2.jpg para la portada; si prefieres cambiarla, solo edita el src -->
       <img src="./imagen2.jpg" alt="Abril Guadalupe">
     </div>
 
@@ -758,7 +775,9 @@ button {
     </div>
     <div class="controles-audio">
       <button onclick="reiniciarAudio()" aria-label="Reiniciar">|◀</button>
-      <button class="btn-audio-principal" id="btnAudio" onclick="toggleAudio()" aria-label="Reproducir o pausar">♥</button>
+      <div class="anim-latido">
+        <button class="btn-audio-principal" id="btnAudio" onclick="toggleAudio()" aria-label="Reproducir o pausar">♥</button>
+      </div>
       <button onclick="toggleAudio()" aria-label="Pausar">❚❚</button>
     </div>
     <audio id="audioFondo" src="./cancion.mp3" preload="auto" loop></audio>
@@ -770,7 +789,7 @@ button {
     <img class="flores-esquina esquina-mid-der" src="./decoracion4.png" alt="">
 
     <div class="contenido-familia">
-      <p class="cita" style="margin-bottom: 34px;">
+      <p class="cita">
         Con la alegría de mis quince años y el cariño de mi familia,
         quiero compartir contigo este día inolvidable.
       </p>
@@ -793,7 +812,7 @@ button {
   </section>
 
   <!-- 5. FECHA -->
-  <section class="fecha-bloque revelar" style="text-align: center;">
+  <section class="fecha-bloque revelar">
     <div class="fecha-texto">
       SÁBADO <span>03</span> ABRIL 2027
     </div>
@@ -825,10 +844,10 @@ button {
     </div>
   </section>
 
-  <!-- 7. ITINERARIO (SOLO DIRECCIONES, SIN GPS, CABALLO A LA IZQUIERDA) -->
+  <!-- 7. ITINERARIO (SOLO DIRECCIONES, SIN GPS) -->
   <section class="seccion agenda revelar">
-    <img class="caballo-lateral" src="./decoracion3.png" alt="Caballo decorativo">
-    <img class="flores-esquina esquina-mid-der" style="top: 230px;" src="./decoracion4.png" alt="">
+    <img class="caballo-lateral anim-flotar" src="./decoracion3.png" alt="Caballo decorativo">
+    <img class="flores-esquina esquina-mid-der" style="top: 250px;" src="./decoracion4.png" alt="">
 
     <div class="evento ceremonia">
       <h3>Ceremonia</h3>
@@ -847,10 +866,10 @@ button {
 
   <!-- 8. HERRADURA, HASHTAG, REGALO Y SOMBRERO -->
   <section class="seccion detalles-extra revelar">
-    <img class="flores-esquina esquina-bot-izq" style="bottom: 80px;" src="./decoracion4.png" alt="">
-    <img class="flores-esquina esquina-mid-der" style="top: 120px;" src="./decoracion4.png" alt="">
+    <img class="flores-esquina esquina-bot-izq" style="bottom: 90px;" src="./decoracion4.png" alt="">
+    <img class="flores-esquina esquina-mid-der" style="top: 140px;" src="./decoracion4.png" alt="">
 
-    <img class="herradura-centro" src="./decoracion6.png" alt="Herradura floral">
+    <img class="herradura-centro anim-flotar" src="./decoracion6.png" alt="Herradura floral">
 
     <p class="hashtag-sub">DURANTE EL EVENTO UTILIZA EL HASHTAG</p>
     <div class="hashtag-pill">#XVABRILGUADALUPE</div>
@@ -865,7 +884,7 @@ button {
     <img class="sombrero-acento" src="./decoracion8.png" alt="Sombrero vaquero">
   </section>
 
-  <!-- 9. CIERRE CON FOTO, TEXTO SUPERPUESTO Y FLORES EN EL BORDE -->
+  <!-- 9. CIERRE -->
   <section class="cierre revelar">
     <div class="marco-cierre">
       <img src="./imagen1.jpg" alt="Abril Guadalupe">
@@ -964,7 +983,7 @@ if ("IntersectionObserver" in window) {
         }
       });
     },
-    { threshold: 0.12 }
+    { threshold: 0.08 }
   );
   document.querySelectorAll(".revelar:not(.visible)").forEach(s => observador.observe(s));
 } else {
@@ -972,12 +991,12 @@ if ("IntersectionObserver" in window) {
 }
 
 const contenedorDestellos = document.getElementById("destellos");
-for (let i = 0; i < 22; i++) {
+for (let i = 0; i < 16; i++) {
   const destello = document.createElement("span");
   destello.className = "destello";
-  destello.style.left = Math.random() * 100 + "%";
-  destello.style.animationDuration = 6 + Math.random() * 8 + "s";
-  destello.style.animationDelay = Math.random() * 8 + "s";
+  destello.style.left = (4 + Math.random() * 92) + "%";
+  destello.style.animationDuration = (6.5 + Math.random() * 7.5) + "s";
+  destello.style.animationDelay = (Math.random() * 8) + "s";
   contenedorDestellos.appendChild(destello);
 }
 </script>
