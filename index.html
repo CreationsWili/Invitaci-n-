@@ -1,544 +1,1208 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mis XV Años - Abril Guadalupe</title>
-  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --lila-vestido: #c9a6f0;
-      --lila-medio: #a57fd4;
-      --lila-sombra: #6c468c;
-      --lila-oscuro: #462b5e;
-      --lila-suave: #f5effd;
-      --rosa-sombrero: #c992ab;
-      --oro: #d9b66a;
-      --oro-brillo: #f6e2a6;
-      --texto: #2e1d3d;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      background: #1f122c;
-      font-family: 'Cormorant Garamond', serif;
-      color: var(--texto);
-      display: flex;
-      justify-content: center;
-      overflow-x: hidden;
-      font-size: 18px;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#462b5e">
+<title>Mis XV Años - Abril Guadalupe</title>
 
-    /* Sobre inicial vaquero en lila + dorado */
-    #sobrePortada {
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      background:
-        radial-gradient(circle at 50% 18%, rgba(246,226,166,0.22), transparent 45%),
-        linear-gradient(165deg, var(--lila-vestido) 0%, var(--lila-sombra) 52%, var(--lila-oscuro) 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      text-align: center;
-      color: #fff9ec;
-    }
-    #sobrePortada.oculto { display: none !important; pointer-events: none !important; }
-    .sobre-card {
-      width: 100%;
-      max-width: 375px;
-      padding: 36px 24px;
-      border-radius: 26px;
-      background: rgba(52, 29, 73, 0.72);
-      border: 2.5px solid var(--oro);
-      box-shadow: 0 22px 50px rgba(0,0,0,0.55), inset 0 0 0 5px rgba(246,226,166,0.18);
-    }
-    .sobre-sub {
-      font-family: 'Cinzel', serif;
-      font-size: 0.92rem;
-      letter-spacing: 3px;
-      color: var(--oro-brillo);
-      text-transform: uppercase;
-    }
-    .sobre-titulo {
-      font-family: 'Great Vibes', cursive;
-      font-size: 3.7rem;
-      color: #fff9ec;
-      line-height: 1.02;
-      margin: 10px 0 6px;
-    }
-    .sobre-nombre {
-      font-family: 'Cinzel', serif;
-      font-size: 1.08rem;
-      letter-spacing: 1.2px;
-      color: #f7ecff;
-      margin-bottom: 24px;
-    }
-    .btn-abrir {
-      padding: 15px 32px;
-      border-radius: 999px;
-      border: 2px solid var(--oro-brillo);
-      background: linear-gradient(90deg, var(--lila-sombra), var(--rosa-sombrero), var(--lila-sombra));
-      color: #fff;
-      font-family: 'Cinzel', serif;
-      font-size: 0.98rem;
-      font-weight: 700;
-      letter-spacing: 2px;
-      cursor: pointer;
-      box-shadow: 0 10px 26px rgba(0,0,0,0.35);
-      animation: latidoBtn 2.1s ease-in-out infinite;
-    }
-    @keyframes latidoBtn {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.05); }
-    }
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
 
-    /* Contenedor principal tipo invitación del video */
-    .invitacion {
-      width: 100%;
-      max-width: 480px;
-      background:
-        radial-gradient(circle at 50% 0%, rgba(201,166,240,0.38), transparent 42%),
-        linear-gradient(180deg, #fdfaff 0%, var(--lila-suave) 55%, #ece0fa 100%);
-      box-shadow: 0 16px 48px rgba(0,0,0,0.55);
-      position: relative;
-      overflow: hidden;
-    }
+<style>
+:root {
+  --lila: #c9a6f0;
+  --lila-medio: #a57fd4;
+  --lila-sombra: #6c468c;
+  --lila-oscuro: #462b5e;
+  --lila-suave: #f5effd;
+  --oro: #d9b66a;
+  --oro-claro: #f6e2a6;
+  --texto: #49364e;
+  --blanco: #fffdf9;
+}
 
-    /* Destellos dorados */
-    .destellos { position: fixed; inset: 0; pointer-events: none; z-index: 30; }
-    .destello {
-      position: absolute;
-      width: 7px; height: 7px;
-      border-radius: 50%;
-      background: radial-gradient(circle, #fff9e6 0%, rgba(217,182,106,0) 72%);
-      animation: subirDestello linear infinite;
-      opacity: 0;
-    }
-    @keyframes subirDestello {
-      0% { transform: translateY(105vh) scale(0.4); opacity: 0; }
-      20% { opacity: 0.9; }
-      85% { opacity: 0.65; }
-      100% { transform: translateY(-10vh) scale(1.35); opacity: 0; }
-    }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-    .revelar {
-      opacity: 0;
-      transform: translateY(28px) scale(0.985);
-      transition: opacity 0.85s ease, transform 0.85s ease;
-    }
-    .revelar.visible { opacity: 1; transform: translateY(0) scale(1); }
+html {
+  scroll-behavior: smooth;
+}
 
-    .seccion { padding: 30px 22px; text-align: center; position: relative; }
+body {
+  background: #21152a;
+  font-family: 'Cormorant Garamond', serif;
+  color: var(--texto);
+  overflow-x: hidden;
+}
 
-    /* Arco superior como el video */
-    .arco-foto {
-      width: 88%;
-      max-width: 370px;
-      height: 360px;
-      margin: 0 auto 14px;
-      border-radius: 210px 210px 22px 22px;
-      padding: 8px;
-      background: linear-gradient(145deg, var(--oro-brillo), var(--oro), var(--lila-sombra));
-      box-shadow: 0 14px 30px rgba(70,43,94,0.26);
-      animation: flotarSuave 5s ease-in-out infinite;
-    }
-    @keyframes flotarSuave {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-6px); }
-    }
-    .arco-foto img {
-      width: 100%; height: 100%;
-      object-fit: cover;
-      border-radius: 202px 202px 16px 16px;
-      display: block;
-    }
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
 
-    /* Listón con pliegues en lila y dorado */
-    .liston-wrap { position: relative; margin: -24px auto 12px; width: 96%; z-index: 5; }
-    .liston {
-      background: linear-gradient(90deg, var(--lila-oscuro), var(--lila-sombra), var(--lila-medio), var(--lila-sombra), var(--lila-oscuro));
-      color: #fff9ec;
-      font-family: 'Cinzel', serif;
-      font-size: 1.25rem;
-      font-weight: 700;
-      letter-spacing: 4px;
-      padding: 12px 16px;
-      border-top: 2px solid var(--oro-brillo);
-      border-bottom: 2px solid var(--oro-brillo);
-      box-shadow: 0 10px 22px rgba(46,29,61,0.32);
-      position: relative;
-      overflow: hidden;
-    }
-    .liston::after {
-      content: "";
-      position: absolute; top: 0; left: -120%;
-      width: 55%; height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.38), transparent);
-      animation: brilloListon 4s ease-in-out infinite;
-    }
-    @keyframes brilloListon {
-      0%, 65% { left: -120%; }
-      100% { left: 160%; }
-    }
+.invitacion {
+  width: 100%;
+  max-width: 480px;
+  margin: auto;
+  background: var(--blanco);
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 0 40px #0005;
+}
 
-    .nombre-xv {
-      font-family: 'Great Vibes', cursive;
-      font-size: 3.45rem;
-      color: var(--lila-oscuro);
-      line-height: 1.05;
-      margin: 8px 0 10px;
-    }
+.seccion {
+  position: relative;
+  text-align: center;
+  padding: 35px 23px;
+}
 
-    /* Escena vaquera ilustrativa (rancho, carreta, caballo, sombrero y rosas en lila/oro) */
-    .escena-vaquera {
-      margin: 10px auto 18px;
-      padding: 10px 6px 4px;
-      border-radius: 20px;
-      background: radial-gradient(circle at center, rgba(255,255,255,0.85), rgba(201,166,240,0.28));
-      border: 1.5px solid rgba(217,182,106,0.65);
-    }
-    .escena-vaquera svg { width: 100%; height: auto; display: block; }
+.revelar {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity .9s ease, transform .9s ease;
+}
 
-    /* Reproductor */
-    .reproductor {
-      background: linear-gradient(135deg, var(--lila-sombra), var(--lila-oscuro));
-      color: #fff9ec;
-      border-radius: 18px;
-      padding: 16px 18px;
-      border: 1.5px solid var(--oro);
-      box-shadow: 0 10px 24px rgba(70,43,94,0.25);
-    }
-    .estado-audio { font-size: 1.08rem; font-weight: 600; }
-    .fila-audio { display: flex; align-items: center; gap: 14px; margin-top: 12px; }
-    .btn-play {
-      width: 50px; height: 50px; border-radius: 50%;
-      border: 2px solid var(--oro-brillo);
-      background: var(--rosa-sombrero);
-      color: #fff; font-size: 1.2rem; cursor: pointer; flex-shrink: 0;
-    }
-    .btn-play.sonando { animation: pulsoPlay 1.3s infinite; }
-    @keyframes pulsoPlay {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.1); }
-    }
-    .barra { flex: 1; height: 7px; background: rgba(255,255,255,0.25); border-radius: 999px; overflow: hidden; }
-    .progreso { width: 0%; height: 100%; background: linear-gradient(90deg, var(--oro-brillo), var(--lila-vestido)); }
+.revelar.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
 
-    .cita {
-      font-style: italic;
-      font-size: 1.38rem;
-      line-height: 1.58;
-      margin: 22px 0 4px;
-      color: var(--texto);
-    }
+/* PORTADA DE APERTURA */
 
-    .titulo-cursiva {
-      font-family: 'Great Vibes', cursive;
-      font-size: 3.1rem;
-      color: var(--lila-sombra);
-      font-weight: normal;
-      margin-bottom: 6px;
-    }
-    .nombres {
-      font-family: 'Cinzel', serif;
-      font-size: 1.12rem;
-      font-weight: 700;
-      letter-spacing: 1px;
-      line-height: 1.85;
-      color: var(--lila-oscuro);
-    }
+#sobrePortada {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 22px;
+  text-align: center;
+  background:
+    radial-gradient(circle at 50% 15%, #ffffff35, transparent 45%),
+    linear-gradient(160deg, var(--lila), var(--lila-sombra) 65%, var(--lila-oscuro));
+}
 
-    .fecha-fila {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      align-items: center;
-      gap: 10px;
-      margin: 24px 0 18px;
-      padding: 14px 6px;
-      border-top: 2px solid var(--oro);
-      border-bottom: 2px solid var(--oro);
-      font-family: 'Cinzel', serif;
-      font-size: 1.18rem;
-      font-weight: 700;
-      color: var(--lila-oscuro);
-    }
-    .dia-grande { font-size: 2.1rem; color: var(--lila-sombra); padding: 0 8px; }
+#sobrePortada.oculto {
+  display: none;
+}
 
-    .contador {
-      background: linear-gradient(165deg, var(--lila-sombra), var(--lila-oscuro));
-      color: #fff;
-      border-radius: 20px;
-      padding: 20px 14px;
-      border: 2px solid var(--oro);
-      box-shadow: 0 12px 26px rgba(70,43,94,0.28);
-    }
-    .contador h3 {
-      font-family: 'Great Vibes', cursive;
-      font-size: 2.8rem;
-      color: var(--oro-brillo);
-      font-weight: normal;
-      margin-bottom: 10px;
-    }
-    .reloj { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; font-family: 'Cinzel', serif; }
-    .reloj > div { background: rgba(255,255,255,0.14); border-radius: 12px; padding: 10px 4px; border: 1px solid rgba(246,226,166,0.4); }
-    .reloj strong { display: block; font-size: 1.65rem; color: #fff9ec; }
-    .reloj span { font-size: 0.78rem; letter-spacing: 1px; }
+.sobre-card {
+  width: 100%;
+  max-width: 360px;
+  padding: 38px 22px;
+  background: #462b5eeb;
+  border: 2px solid var(--oro);
+  outline: 1px solid #f6e2a655;
+  outline-offset: 6px;
+  box-shadow: 0 20px 50px #0006;
+  color: white;
+}
 
-    .tarjeta-evento {
-      margin: 18px 0;
-      padding: 22px 18px;
-      border-radius: 20px;
-      background: #ffffff;
-      border: 1.5px solid rgba(165,127,212,0.55);
-      border-top: 5px solid var(--oro);
-      box-shadow: 0 10px 24px rgba(70,43,94,0.1);
-    }
-    .tarjeta-evento h4 {
-      font-family: 'Cinzel', serif;
-      font-size: 1.32rem;
-      color: var(--lila-sombra);
-      margin-bottom: 8px;
-    }
-    .hora-evento { font-size: 1.32rem; font-weight: 700; color: var(--lila-oscuro); margin-bottom: 6px; }
-    .dir-evento { font-size: 1.28rem; line-height: 1.45; color: var(--texto); }
+.sobre-sub {
+  font: 11px 'Cinzel', serif;
+  letter-spacing: 3px;
+  color: var(--oro-claro);
+}
 
-    .regalo-texto { font-size: 1.35rem; line-height: 1.55; color: var(--texto); }
+.sobre-titulo {
+  font: 4rem 'Great Vibes', cursive;
+  margin: 12px 0;
+  color: white;
+}
 
-    /* Cierre con óvalo dorado como el video */
-    .cierre {
-      background: radial-gradient(circle at top, var(--lila-sombra), var(--lila-oscuro));
-      color: #fff9ec;
-      padding: 38px 22px 44px;
-      text-align: center;
-      border-top: 3px solid var(--oro);
-    }
-    .ovalo-cierre {
-      width: 265px;
-      height: 335px;
-      margin: 0 auto 20px;
-      border-radius: 50%;
-      padding: 8px;
-      background: linear-gradient(145deg, var(--oro-brillo), var(--oro), var(--lila-vestido));
-      box-shadow: 0 0 34px rgba(246,226,166,0.45);
-    }
-    .ovalo-cierre img {
-      width: 100%; height: 100%;
-      object-fit: cover;
-      border-radius: 50%;
-      display: block;
-    }
-    .cierre p { font-style: italic; font-size: 1.35rem; line-height: 1.5; color: #f8efff; }
-    .cierre .te-esperamos {
-      font-family: 'Great Vibes', cursive;
-      font-size: 3.6rem;
-      color: var(--oro-brillo);
-      margin-top: 8px;
-    }
-  </style>
+.sobre-nombre {
+  font: 12px 'Cinzel', serif;
+  letter-spacing: 1px;
+  line-height: 1.8;
+  margin-bottom: 25px;
+}
+
+.btn-abrir {
+  padding: 14px 28px;
+  border: 2px solid var(--oro-claro);
+  border-radius: 30px;
+  color: white;
+  background: linear-gradient(90deg, var(--lila-sombra), var(--lila-medio));
+  font: 600 11px 'Cinzel', serif;
+  letter-spacing: 2px;
+  animation: latido 2s infinite;
+}
+
+@keyframes latido {
+  50% { transform: scale(1.06); }
+}
+
+/* DECORACIONES */
+
+.decoracion {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.flores-esquina {
+  position: absolute;
+  width: 115px;
+  height: 115px;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.esquina-superior-izquierda {
+  top: 0;
+  left: 0;
+}
+
+.esquina-superior-derecha {
+  top: 0;
+  right: 0;
+  transform: scaleX(-1);
+}
+
+.esquina-inferior-izquierda {
+  bottom: 0;
+  left: 0;
+  transform: scaleY(-1);
+}
+
+.esquina-inferior-derecha {
+  bottom: 0;
+  right: 0;
+  transform: scale(-1);
+}
+
+/* PORTADA PRINCIPAL */
+
+.portada {
+  padding: 25px 20px 30px;
+  background:
+    radial-gradient(circle at 50% 0%, #c9a6f055, transparent 55%),
+    var(--blanco);
+}
+
+.liston {
+  position: relative;
+  width: 95%;
+  margin: auto;
+  padding: 12px 8px;
+  color: var(--oro-claro);
+  background: linear-gradient(
+    90deg,
+    var(--lila-oscuro),
+    var(--lila-sombra),
+    var(--lila-medio),
+    var(--lila-sombra),
+    var(--lila-oscuro)
+  );
+  border-top: 2px solid var(--oro);
+  border-bottom: 2px solid var(--oro);
+  font: 700 15px 'Cinzel', serif;
+  letter-spacing: 3px;
+  clip-path: polygon(0 0,100% 0,95% 50%,100% 100%,0 100%,5% 50%);
+}
+
+.nombre {
+  font: 3.8rem 'Great Vibes', cursive;
+  line-height: 1.2;
+  color: var(--lila-oscuro);
+  margin: 12px 0;
+}
+
+.ilustracion-principal {
+  width: 100%;
+  max-width: 400px;
+  height: 350px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+}
+
+.flores-portada {
+  width: 100%;
+  max-height: 130px;
+  object-fit: contain;
+  margin: -8px auto 8px;
+}
+
+/* REPRODUCTOR */
+
+.reproductor {
+  background: linear-gradient(120deg, var(--lila-sombra), var(--lila-oscuro));
+  padding: 17px;
+  margin: 0 -20px;
+  color: white;
+  border-top: 2px solid var(--oro);
+  border-bottom: 2px solid var(--oro);
+}
+
+.estado-audio {
+  font: 10px 'Cinzel', serif;
+  letter-spacing: 1px;
+  color: var(--oro-claro);
+}
+
+.controles-audio {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 25px;
+  margin: 12px;
+}
+
+.controles-audio button {
+  border: 0;
+  color: white;
+  background: transparent;
+  font-size: 21px;
+}
+
+.btn-audio-principal {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid var(--oro-claro) !important;
+  background: var(--lila-medio) !important;
+}
+
+.progreso-audio {
+  width: 85%;
+  height: 4px;
+  margin: auto;
+  background: #ffffff55;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.progreso-audio div {
+  height: 100%;
+  width: 0;
+  background: var(--oro-claro);
+}
+
+.cita {
+  font-size: 19px;
+  line-height: 1.5;
+  font-style: italic;
+  padding: 24px 5px 5px;
+  color: var(--texto);
+}
+
+/* TITULOS Y NOMBRES */
+
+.titulo-cursiva {
+  font: 2.8rem 'Great Vibes', cursive;
+  color: var(--lila-sombra);
+  margin-bottom: 12px;
+}
+
+.nombres {
+  font: 12px/2 'Cinzel', serif;
+  font-weight: 600;
+  color: var(--lila-oscuro);
+}
+
+.separador-floral {
+  width: 130px;
+  height: 65px;
+  object-fit: contain;
+  margin: 10px auto;
+}
+
+/* PAPÁS Y PADRINOS */
+
+.familia {
+  padding: 45px 20px;
+  background: var(--blanco);
+}
+
+.contenido-familia {
+  position: relative;
+  z-index: 2;
+}
+
+/* FECHA */
+
+.fecha {
+  background: linear-gradient(120deg, var(--lila-oscuro), var(--lila-sombra));
+  color: white;
+  padding: 23px 10px;
+  border-top: 2px solid var(--oro);
+  border-bottom: 2px solid var(--oro);
+  font: 12px 'Cinzel', serif;
+  letter-spacing: 2px;
+}
+
+.fecha strong {
+  display: block;
+  font: 2.9rem 'Great Vibes', cursive;
+  color: var(--oro-claro);
+  margin-top: 5px;
+}
+
+/* CONTADOR */
+
+.contador {
+  padding: 30px 20px;
+  background: var(--lila-suave);
+}
+
+.contador h2 {
+  font: 2.7rem 'Great Vibes', cursive;
+  color: var(--lila-oscuro);
+  margin-bottom: 18px;
+}
+
+.reloj {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.reloj div {
+  padding: 12px 3px;
+  color: white;
+  background: var(--lila-oscuro);
+  border: 1px solid var(--oro);
+  border-radius: 9px;
+}
+
+.reloj strong {
+  display: block;
+  font: 19px 'Cinzel', serif;
+}
+
+.reloj span {
+  display: block;
+  font: 9px 'Cinzel', serif;
+  margin-top: 5px;
+  color: var(--oro-claro);
+}
+
+/* AGENDA */
+
+.agenda {
+  padding: 35px 23px;
+  background: var(--blanco);
+}
+
+.tarjeta-evento {
+  padding: 22px 12px;
+  margin: 20px 0;
+  border-top: 1px solid var(--oro);
+  border-bottom: 1px solid var(--oro);
+}
+
+.tarjeta-evento h3 {
+  font: 600 15px 'Cinzel', serif;
+  color: var(--lila-sombra);
+  margin-bottom: 12px;
+}
+
+.hora-evento {
+  font: 600 13px 'Cinzel', serif;
+  color: var(--lila-oscuro);
+  margin: 8px;
+}
+
+.direccion-evento {
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.boton-ubicacion {
+  display: inline-block;
+  text-decoration: none;
+  color: white;
+  background: var(--lila-sombra);
+  padding: 9px 22px;
+  border-radius: 25px;
+  margin-top: 13px;
+  font: 10px 'Cinzel', serif;
+  letter-spacing: 1px;
+}
+
+.caballo {
+  width: 125px;
+  height: 90px;
+  object-fit: contain;
+  display: block;
+  margin: 12px auto 0;
+}
+
+/* CONFIRMACIÓN */
+
+.confirmacion,
+.regalo,
+.vestimenta {
+  padding: 35px 22px;
+  background: var(--blanco);
+}
+
+.texto-seccion {
+  font-size: 18px;
+  line-height: 1.5;
+  max-width: 330px;
+  margin: 10px auto;
+}
+
+.adornado {
+  width: 120px;
+  height: 110px;
+  object-fit: contain;
+  display: block;
+  margin: 12px auto;
+}
+
+.boton {
+  display: inline-block;
+  padding: 12px 25px;
+  background: var(--lila-sombra);
+  border: 1px solid var(--oro);
+  color: white;
+  text-decoration: none;
+  border-radius: 30px;
+  font: 10px 'Cinzel', serif;
+  letter-spacing: 1px;
+}
+
+.hashtag {
+  font: 11px 'Cinzel', serif;
+  letter-spacing: 1px;
+  color: var(--lila-sombra);
+  margin-top: 20px;
+}
+
+/* CIERRE */
+
+.cierre {
+  padding: 35px 22px;
+  background: linear-gradient(180deg, var(--lila-suave), #e6d7f6);
+}
+
+.marco-foto {
+  width: 260px;
+  height: 360px;
+  margin: auto;
+  padding: 7px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, var(--oro-claro), var(--oro), var(--lila-sombra));
+  box-shadow: 0 10px 30px #462b5e33;
+}
+
+.marco-foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 50%;
+}
+
+.mensaje-final {
+  font: italic 19px 'Cormorant Garamond', serif;
+  margin-top: 20px;
+}
+
+.te-esperamos {
+  font: 3.5rem 'Great Vibes', cursive;
+  color: var(--lila-oscuro);
+  margin-top: 8px;
+}
+
+.pie {
+  padding: 16px;
+  background: var(--lila-oscuro);
+  color: var(--oro-claro);
+  font: 10px 'Cinzel', serif;
+  letter-spacing: 2px;
+}
+
+/* DESTELLOS */
+
+.destellos {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 20;
+}
+
+.destello {
+  position: absolute;
+  bottom: -10px;
+  width: 5px;
+  height: 5px;
+  background: var(--oro-claro);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--oro);
+  animation: subir 9s linear infinite;
+  opacity: 0;
+}
+
+@keyframes subir {
+  15% { opacity: .8; }
+  100% {
+    transform: translateY(-110vh);
+    opacity: 0;
+  }
+}
+
+@media(max-width:350px) {
+  .nombre { font-size: 3rem; }
+  .reloj { gap: 3px; }
+  .reloj strong { font-size: 16px; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
 </head>
+
 <body>
-  <!-- Portada inicial -->
-  <div id="sobrePortada">
-    <div class="sobre-card">
-      <p class="sobre-sub">Estás invitado a</p>
-      <h2 class="sobre-titulo">Mis XV Años</h2>
-      <p class="sobre-nombre">Abril Guadalupe Lopez Gomes</p>
-      <button type="button" class="btn-abrir" onclick="abrirInvitacion()">Abrir Invitación</button>
+
+<!-- PORTADA DE APERTURA -->
+
+<div id="sobrePortada">
+  <div class="sobre-card">
+    <p class="sobre-sub">ESTÁS INVITADO A</p>
+    <h1 class="sobre-titulo">Mis XV Años</h1>
+    <p class="sobre-nombre">
+      ABRIL GUADALUPE<br>
+      LOPEZ GOMES
+    </p>
+    <button class="btn-abrir" onclick="abrirInvitacion()">
+      ABRIR INVITACIÓN
+    </button>
+  </div>
+</div>
+
+<div class="destellos" id="destellos"></div>
+
+<main class="invitacion">
+
+<!-- PORTADA PRINCIPAL -->
+
+<section class="seccion portada revelar visible">
+
+  <div class="liston">MIS XV AÑOS</div>
+
+  <h1 class="nombre">Abril Guadalupe</h1>
+
+  <!-- ILUSTRACIÓN VAQUERA PRINCIPAL -->
+  <img
+    class="ilustracion-principal"
+    src="./decoracion1.png"
+    alt="Ilustración vaquera de quinceañera"
+  >
+
+  <!-- ARREGLO DE ROSAS -->
+  <img
+    class="flores-portada"
+    src="./decoracion2.png"
+    alt="Rosas decorativas"
+  >
+
+  <!-- MÚSICA -->
+  <div class="reproductor">
+
+    <p class="estado-audio" id="estadoAudio">
+      MÚSICA LISTA PARA REPRODUCIR
+    </p>
+
+    <div class="controles-audio">
+
+      <button onclick="reiniciarAudio()" aria-label="Reiniciar">
+        |◀
+      </button>
+
+      <button
+        class="btn-audio-principal"
+        id="btnAudio"
+        onclick="toggleAudio()"
+        aria-label="Reproducir o pausar"
+      >
+        ▶
+      </button>
+
+      <button onclick="toggleAudio()" aria-label="Pausar">
+        ❚❚
+      </button>
+
     </div>
+
+    <div class="progreso-audio">
+      <div id="progresoAudio"></div>
+    </div>
+
+    <audio
+      id="audioFondo"
+      src="./cancion.mp3"
+      preload="auto"
+      loop
+    ></audio>
+
   </div>
 
-  <div class="destellos" id="destellos"></div>
+  <p class="cita">
+    Con la alegría de mis quince años y el cariño de mi familia,
+    quiero compartir contigo este día inolvidable.
+  </p>
 
-  <main class="invitacion">
-    <!-- Portada -->
-    <section class="seccion revelar visible">
-      <div class="arco-foto">
-        <img src="./imagen1.jpg" alt="Abril Guadalupe" />
-      </div>
-      <div class="liston-wrap">
-        <div class="liston">MIS XV AÑOS</div>
-      </div>
-      <h1 class="nombre-xv">Abril Guadalupe Lopez Gomes</h1>
+</section>
 
-      <!-- Ilustración vaquera en lila y dorado (carreta, caballo, sombrero y flores) -->
-      <div class="escena-vaquera" aria-hidden="true">
-        <svg viewBox="0 0 420 155">
-          <!-- Sombrero vaquero lila/dorado -->
-          <path d="M150 48c18-26 98-26 116 0 18 6 42 5 54 14-20 12-56 10-112 10s-92 2-112-10c12-9 36-8 54-14z" fill="#c992ab" stroke="#462b5e" stroke-width="2.5"/>
-          <path d="M164 42c24 8 68 8 92 0" fill="none" stroke="#d9b66a" stroke-width="5"/>
-          <!-- Caballo estilizado a la derecha -->
-          <path d="M312 114l14-26 16-6 8-14 14 4-4 14 12 10-8 14-6 26h-10l2-20-16 4-8 16h-10l6-22-14 6z" fill="#6c468c"/>
-          <!-- Carreta con rueda a la izquierda -->
-          <rect x="44" y="84" width="76" height="24" rx="5" fill="#a57fd4" stroke="#462b5e" stroke-width="2"/>
-          <circle cx="82" cy="112" r="24" fill="none" stroke="#d9b66a" stroke-width="4.5"/>
-          <circle cx="82" cy="112" r="6" fill="#462b5e"/>
-          <path d="M82 88v48M58 112h48M65 95l34 34M99 95l-34 34" stroke="#d9b66a" stroke-width="2.5"/>
-          <!-- Rosas decorativas lila y dorado en la base -->
-          <circle cx="135" cy="134" r="14" fill="#c9a6f0"/>
-          <circle cx="164" cy="130" r="18" fill="#a57fd4"/>
-          <circle cx="196" cy="136" r="15" fill="#c992ab"/>
-          <circle cx="228" cy="130" r="18" fill="#6c468c"/>
-          <circle cx="260" cy="135" r="14" fill="#c9a6f0"/>
-          <circle cx="288" cy="132" r="13" fill="#d9b66a"/>
-        </svg>
-      </div>
+<!-- PAPÁS Y PADRINOS -->
 
-      <div class="reproductor">
-        <p class="estado-audio" id="estadoAudio">Música lista para reproducir</p>
-        <div class="fila-audio">
-          <button type="button" class="btn-play" id="btnAudio" onclick="toggleAudio()" aria-label="Pausar o reproducir">▶</button>
-          <div class="barra"><div class="progreso" id="progresoAudio"></div></div>
-        </div>
-        <audio id="audioFondo" src="./cancion.mp3" preload="auto" loop playsinline></audio>
-      </div>
+<section class="seccion familia revelar">
 
-      <p class="cita">
-        “Con la alegría de mis quince años y el cariño de mi familia, quiero compartir contigo este día inolvidable.”
-      </p>
-    </section>
+  <img
+    class="flores-esquina esquina-superior-izquierda"
+    src="./decoracion4.png"
+    alt=""
+  >
 
-    <!-- Papás, Padrinos y Cuenta Regresiva -->
-    <section class="seccion revelar">
-      <div class="titulo-cursiva">Mis Papás</div>
-      <div class="nombres">
-        Rodolfo Lopez Ramos<br />
-        Martha Elena Gómez Jiménez
-      </div>
+  <img
+    class="flores-esquina esquina-superior-derecha"
+    src="./decoracion4.png"
+    alt=""
+  >
 
-      <div class="titulo-cursiva" style="margin-top:24px;">Mis Padrinos</div>
-      <div class="nombres">
-        Alexis Octavio nucamendi Pérez<br />
-        Jhoana Guadalupe Alonso Vicente<br />
-        Silvia magnolia Gómez Jiménez
-      </div>
+  <div class="contenido-familia">
 
-      <div class="fecha-fila">
-        <div>SÁBADO</div>
-        <div class="dia-grande">03</div>
-        <div>ABRIL • 2027</div>
-      </div>
+    <h2 class="titulo-cursiva">Mis Papás</h2>
 
-      <div class="contador">
-        <h3>¿Cuánto Falta?</h3>
-        <div class="reloj">
-          <div><strong id="dias">00</strong><span>DÍAS</span></div>
-          <div><strong id="horas">00</strong><span>HORAS</span></div>
-          <div><strong id="minutos">00</strong><span>MIN</span></div>
-          <div><strong id="segundos">00</strong><span>SEG</span></div>
-        </div>
-      </div>
-    </section>
+    <div class="nombres">
+      Rodolfo Lopez Ramos<br>
+      Martha Elena Gómez Jiménez
+    </div>
 
-    <!-- Ceremonia y Recepción -->
-    <section class="seccion revelar">
-      <div class="titulo-cursiva">Itinerario</div>
+    <img
+      class="separador-floral"
+      src="./decoracion5.png"
+      alt=""
+    >
 
-      <div class="tarjeta-evento">
-        <h4>Ceremonia (Misa)</h4>
-        <p class="hora-evento">12:00 del día</p>
-        <p class="dir-evento">Capilla de Nuestra Señora de Guadalupe, Colonia Guadalupe Victoria</p>
-      </div>
+    <h2 class="titulo-cursiva">Mis Padrinos</h2>
 
-      <div class="tarjeta-evento">
-        <h4>Recepción</h4>
-        <p class="hora-evento">Al término de la misa</p>
-        <p class="dir-evento">Salón de Fiestas Mari, Colonia Guadalupe Victoria</p>
-      </div>
-    </section>
+    <div class="nombres">
+      Alexis Octavio Nucamendi Pérez<br>
+      Jhoana Guadalupe Alonso Vicente<br>
+      Silvia Magnolia Gómez Jiménez
+    </div>
 
-    <!-- Sugerencia de Regalo (sin mencionar sobre) -->
-    <section class="seccion revelar">
-      <div class="titulo-cursiva">Sugerencia de Regalo</div>
-      <p class="regalo-texto">
-        Tu presencia y compañía es el mejor regalo que puedo recibir en este día tan especial.
-      </p>
-    </section>
+    <img
+      class="separador-floral"
+      src="./decoracion2.png"
+      alt=""
+    >
 
-    <!-- Cierre -->
-    <section class="cierre revelar">
-      <div class="ovalo-cierre">
-        <img src="./imagen1.jpg" alt="Cierre Abril" />
-      </div>
-      <p>Gracias por ser parte de este capítulo tan especial en mi vida.</p>
-      <div class="te-esperamos">¡Te esperamos!</div>
-    </section>
-  </main>
+  </div>
 
-  <script>
-    function abrirInvitacion() {
-      var sobre = document.getElementById("sobrePortada");
-      if (sobre) { sobre.classList.add("oculto"); sobre.style.display = "none"; }
-      var audio = document.getElementById("audioFondo");
-      if (audio) {
-        var p = audio.play();
-        if (p && p.then) p.then(function () { actualizarUI(true); }).catch(function () { actualizarUI(false); });
-      }
+  <img
+    class="flores-esquina esquina-inferior-izquierda"
+    src="./decoracion4.png"
+    alt=""
+  >
+
+  <img
+    class="flores-esquina esquina-inferior-derecha"
+    src="./decoracion4.png"
+    alt=""
+  >
+
+</section>
+
+<!-- FECHA -->
+
+<section class="revelar">
+
+  <div class="fecha">
+    SÁBADO
+    <strong>03 ABRIL 2027</strong>
+  </div>
+
+</section>
+
+<!-- CUENTA REGRESIVA -->
+
+<section class="seccion contador revelar">
+
+  <h2>Cuenta Regresiva</h2>
+
+  <div class="reloj">
+
+    <div>
+      <strong id="dias">00</strong>
+      <span>DÍAS</span>
+    </div>
+
+    <div>
+      <strong id="horas">00</strong>
+      <span>HORAS</span>
+    </div>
+
+    <div>
+      <strong id="minutos">00</strong>
+      <span>MINUTOS</span>
+    </div>
+
+    <div>
+      <strong id="segundos">00</strong>
+      <span>SEGUNDOS</span>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- AGENDA -->
+
+<section class="seccion agenda revelar">
+
+  <h2 class="titulo-cursiva">Itinerario</h2>
+
+  <p class="texto-seccion">
+    Será un placer compartir contigo los momentos
+    más especiales de este día.
+  </p>
+
+  <div class="tarjeta-evento">
+
+    <h3>✦ CEREMONIA ✦</h3>
+
+    <p class="hora-evento">12:00 DEL DÍA</p>
+
+    <p class="direccion-evento">
+      Capilla de Nuestra Señora de Guadalupe,
+      Colonia Guadalupe Victoria
+    </p>
+
+    <a
+      class="boton-ubicacion"
+      href="https://www.google.com/maps/search/?api=1&query=Capilla+de+Nuestra+Se%C3%B1ora+de+Guadalupe+Colonia+Guadalupe+Victoria"
+      target="_blank"
+      rel="noopener"
+    >
+      VER UBICACIÓN
+    </a>
+
+    <img
+      class="caballo"
+      src="./decoracion3.png"
+      alt="Caballo decorativo"
+    >
+
+  </div>
+
+  <div class="tarjeta-evento">
+
+    <h3>✦ RECEPCIÓN ✦</h3>
+
+    <p class="hora-evento">AL TÉRMINO DE LA MISA</p>
+
+    <p class="direccion-evento">
+      Salón de Fiestas Mari,
+      Colonia Guadalupe Victoria
+    </p>
+
+    <a
+      class="boton-ubicacion"
+      href="https://www.google.com/maps/search/?api=1&query=Salon+de+Fiestas+Mari+Colonia+Guadalupe+Victoria"
+      target="_blank"
+      rel="noopener"
+    >
+      VER UBICACIÓN
+    </a>
+
+    <img
+      class="caballo"
+      src="./decoracion3.png"
+      alt="Caballo decorativo"
+    >
+
+  </div>
+
+</section>
+
+<!-- CONFIRMACIÓN -->
+
+<section class="seccion confirmacion revelar">
+
+  <h2 class="titulo-cursiva">Confirmación</h2>
+
+  <p class="texto-seccion">
+    Tu presencia es muy importante para mí.
+    Confirma tu asistencia para acompañarme
+    en este día tan especial.
+  </p>
+
+  <img
+    class="adornado"
+    src="./decoracion6.png"
+    alt="Decoración vaquera"
+  >
+
+  <a
+    class="boton"
+    id="botonWhatsApp"
+    href="#"
+    target="_blank"
+    rel="noopener"
+  >
+    CONFIRMAR ASISTENCIA
+  </a>
+
+  <p class="hashtag">#XVABRILGUADALUPE</p>
+
+</section>
+
+<!-- REGALO -->
+
+<section class="seccion regalo revelar">
+
+  <h2 class="titulo-cursiva">Sugerencia de Regalo</h2>
+
+  <img
+    class="adornado"
+    src="./decoracion7.png"
+    alt="Decoración floral"
+  >
+
+  <p class="texto-seccion">
+    Tu presencia y compañía es el mejor regalo
+    que puedo recibir en este día tan especial.
+  </p>
+
+</section>
+
+<!-- VESTIMENTA -->
+
+<section class="seccion vestimenta revelar">
+
+  <h2 class="titulo-cursiva">Código de Vestimenta</h2>
+
+  <img
+    class="adornado"
+    src="./decoracion8.png"
+    alt="Decoración de vestimenta"
+  >
+
+  <p class="texto-seccion">
+    FORMAL
+  </p>
+
+</section>
+
+<!-- CIERRE -->
+
+<section class="seccion cierre revelar">
+
+  <div class="marco-foto">
+
+    <img
+      src="./imagen1.jpg"
+      alt="Abril Guadalupe"
+    >
+
+  </div>
+
+  <p class="mensaje-final">
+    Gracias por ser parte de este capítulo
+    tan especial en mi vida.
+  </p>
+
+  <h2 class="te-esperamos">
+    ¡Te esperamos!
+  </h2>
+
+  <img
+    class="decoracion"
+    src="./decoracion2.png"
+    alt=""
+  >
+
+</section>
+
+<footer class="pie">
+  ABRIL GUADALUPE · MIS XV AÑOS · 2027
+</footer>
+
+</main>
+
+<script>
+
+/* =====================================
+   DATOS QUE PUEDES MODIFICAR
+===================================== */
+
+// Número de WhatsApp con código de país.
+// Ejemplo México: 521XXXXXXXXXX
+const NUMERO_WHATSAPP = "";
+
+// Fecha del evento: 3 de abril de 2027
+const FECHA_EVENTO = "2027-04-03T12:00:00-06:00";
+
+
+/* =====================================
+   ABRIR INVITACIÓN Y MÚSICA
+===================================== */
+
+function abrirInvitacion() {
+
+  const sobre = document.getElementById("sobrePortada");
+
+  sobre.classList.add("oculto");
+
+  const audio = document.getElementById("audioFondo");
+
+  audio.play()
+    .then(() => actualizarAudio(true))
+    .catch(() => actualizarAudio(false));
+
+}
+
+
+function actualizarAudio(reproduciendo) {
+
+  const boton = document.getElementById("btnAudio");
+
+  const estado = document.getElementById("estadoAudio");
+
+  boton.textContent = reproduciendo ? "Ⅱ" : "▶";
+
+  estado.textContent = reproduciendo
+    ? "MÚSICA REPRODUCIÉNDOSE"
+    : "MÚSICA PAUSADA";
+
+}
+
+
+function toggleAudio() {
+
+  const audio = document.getElementById("audioFondo");
+
+  if (audio.paused) {
+
+    audio.play()
+      .then(() => actualizarAudio(true))
+      .catch(() => actualizarAudio(false));
+
+  } else {
+
+    audio.pause();
+
+    actualizarAudio(false);
+
+  }
+
+}
+
+
+function reiniciarAudio() {
+
+  const audio = document.getElementById("audioFondo");
+
+  audio.currentTime = 0;
+
+  audio.play()
+    .then(() => actualizarAudio(true))
+    .catch(() => actualizarAudio(false));
+
+}
+
+
+/* =====================================
+   PROGRESO DE MÚSICA
+===================================== */
+
+const audio = document.getElementById("audioFondo");
+
+audio.addEventListener("timeupdate", function() {
+
+  if (audio.duration) {
+
+    const porcentaje =
+      (audio.currentTime / audio.duration) * 100;
+
+    document.getElementById("progresoAudio")
+      .style.width = porcentaje + "%";
+
+  }
+
+});
+
+audio.addEventListener("play", () => actualizarAudio(true));
+
+audio.addEventListener("pause", () => actualizarAudio(false));
+
+audio.addEventListener("error", function() {
+
+  document.getElementById("estadoAudio").textContent =
+    "No se encontró cancion.mp3";
+
+});
+
+
+/* =====================================
+   CUENTA REGRESIVA
+===================================== */
+
+function actualizarContador() {
+
+  const ahora = Date.now();
+
+  const evento = new Date(FECHA_EVENTO).getTime();
+
+  let diferencia = evento - ahora;
+
+  if (diferencia < 0) diferencia = 0;
+
+  const dias = Math.floor(diferencia / 86400000);
+
+  const horas = Math.floor(
+    (diferencia % 86400000) / 3600000
+  );
+
+  const minutos = Math.floor(
+    (diferencia % 3600000) / 60000
+  );
+
+  const segundos = Math.floor(
+    (diferencia % 60000) / 1000
+  );
+
+  document.getElementById("dias").textContent =
+    String(dias).padStart(2, "0");
+
+  document.getElementById("horas").textContent =
+    String(horas).padStart(2, "0");
+
+  document.getElementById("minutos").textContent =
+    String(minutos).padStart(2, "0");
+
+  document.getElementById("segundos").textContent =
+    String(segundos).padStart(2, "0");
+
+}
+
+actualizarContador();
+
+setInterval(actualizarContador, 1000);
+
+
+/* =====================================
+   ANIMACIONES AL DESPLAZARSE
+===================================== */
+
+if ("IntersectionObserver" in window) {
+
+  const observador = new IntersectionObserver(
+    function(entradas) {
+
+      entradas.forEach(function(entrada) {
+
+        if (entrada.isIntersecting) {
+
+          entrada.target.classList.add("visible");
+
+          observador.unobserve(entrada.target);
+
+        }
+
+      });
+
+    },
+    {
+      threshold: 0.12
     }
+  );
 
-    function actualizarUI(reproduciendo) {
-      var btn = document.getElementById("btnAudio");
-      var estado = document.getElementById("estadoAudio");
-      if (btn) { btn.textContent = reproduciendo ? "❚❚" : "▶"; btn.classList.toggle("sonando", reproduciendo); }
-      if (estado) estado.textContent = reproduciendo ? "Música sonando (toca para pausar)" : "Música pausada (toca ▶ para reanudar)";
-    }
+  document.querySelectorAll(".revelar:not(.visible)")
+    .forEach(function(seccion) {
 
-    function toggleAudio() {
-      var audio = document.getElementById("audioFondo");
-      if (!audio) return;
-      if (audio.paused) {
-        var p = audio.play();
-        if (p && p.then) p.then(function () { actualizarUI(true); }).catch(function () {});
-      } else {
-        audio.pause();
-        actualizarUI(false);
-      }
-    }
+      observador.observe(seccion);
 
-    (function () {
-      var fechaEvento = new Date("2027-04-03T12:00:00").getTime();
-      setInterval(function () {
-        var diff = fechaEvento - Date.now();
-        if (diff <= 0) return;
-        document.getElementById("dias").textContent = String(Math.floor(diff / 86400000)).padStart(2, "0");
-        document.getElementById("horas").textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, "0");
-        document.getElementById("minutos").textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0");
-        document.getElementById("segundos").textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, "0");
-      }, 1000);
+    });
 
-      if ("IntersectionObserver" in window) {
-        var obs = new IntersectionObserver(function (entries) {
-          entries.forEach(function (entry) {
-            if (entry.isIntersecting) entry.target.classList.add("visible");
-          });
-        }, { threshold: 0.14 });
-        document.querySelectorAll(".revelar").forEach(function (el) { obs.observe(el); });
-      } else {
-        document.querySelectorAll(".revelar").forEach(function (el) { el.classList.add("visible"); });
-      }
+} else {
 
-      var destellosCont = document.getElementById("destellos");
-      for (var i = 0; i < 18; i++) {
-        var d = document.createElement("span");
-        d.className = "destello";
-        d.style.left = (Math.random() * 100) + "%";
-        d.style.animationDuration = (6.5 + Math.random() * 7) + "s";
-        d.style.animationDelay = (Math.random() * 6) + "s";
-        destellosCont.appendChild(d);
-      }
+  document.querySelectorAll(".revelar")
+    .forEach(seccion => seccion.classList.add("visible"));
 
-      var audio = document.getElementById("audioFondo");
-      var progreso = document.getElementById("progresoAudio");
-      if (audio) {
-        audio.addEventListener("timeupdate", function () {
-          if (audio.duration && progreso) progreso.style.width = ((audio.currentTime / audio.duration) * 100) + "%";
-        });
-        audio.addEventListener("error", function () {
-          var estado = document.getElementById("estadoAudio");
-          if (estado) estado.textContent = "No se encontró cancion.mp3 en la raíz del repositorio";
-        });
-      }
-    })();
-  </script>
+}
+
+
+/* =====================================
+   DESTELLOS DORADOS
+===================================== */
+
+const contenedorDestellos =
+  document.getElementById("destellos");
+
+for (let i = 0; i < 22; i++) {
+
+  const destello = document.createElement("span");
+
+  destello.className = "destello";
+
+  destello.style.left =
+    (Math.random() * 100) + "%";
+
+  destello.style.animationDuration =
+    (6 + Math.random() * 8) + "s";
+
+  destello.style.animationDelay =
+    (Math.random() * 8) + "s";
+
+  contenedorDestellos.appendChild(destello);
+
+}
+
+
+/* =====================================
+   CONFIRMACIÓN WHATSAPP
+===================================== */
+
+const botonWhatsApp =
+  document.getElementById("botonWhatsApp");
+
+if (NUMERO_WHATSAPP.trim() !== "") {
+
+  const mensaje =
+    "Hola, confirmo mi asistencia a los XV años de Abril Guadalupe.";
+
+  botonWhatsApp.href =
+    "https://wa.me/" +
+    NUMERO_WHATSAPP +
+    "?text=" +
+    encodeURIComponent(mensaje);
+
+} else {
+
+  botonWhatsApp.addEventListener("click", function(e) {
+
+    e.preventDefault();
+
+    alert(
+      "Agrega tu número de WhatsApp en NUMERO_WHATSAPP al final del código."
+    );
+
+  });
+
+}
+
+</script>
+
 </body>
 </html>
