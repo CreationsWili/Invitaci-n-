@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -63,36 +64,133 @@ button {
   overflow: hidden;
 }
 
-/* TRANSICIÓN LIGERA Y RÁPIDA PARA MÓVIL */
+/* =====================================
+   ANIMACIONES OPTIMIZADAS PARA CELULARES
+===================================== */
+
 .revelar {
   opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 0.65s ease-out, transform 0.65s ease-out;
+  transform: translate3d(0, 25px, 0);
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s ease;
+  will-change: opacity, transform;
 }
 
 .revelar.visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: translate3d(0, 0, 0);
 }
 
-/* ANIMACIONES SUTILES SIN CARGA PESADA */
+/* LATIDO SUAVE */
 .anim-latido {
   display: inline-block;
-  animation: latidoSuave 3.2s ease-in-out infinite;
+  animation: latidoSuave 2.5s ease-in-out infinite;
+  transform-origin: center;
 }
 
+/* MOVIMIENTO FLOTANTE */
 .anim-flotar {
-  animation: flotarSuave 7s ease-in-out infinite;
+  animation: flotarSuave 5s ease-in-out infinite;
 }
 
+/* MOVIMIENTO DE LAS DECORACIONES */
+.flores-esquina {
+  animation: flotarDecoracion 7s ease-in-out infinite;
+}
+
+/* MOVIMIENTO DE LA FOTO PRINCIPAL */
+.marco-arco {
+  animation: aparecerMarco 1.5s ease-out both;
+}
+
+/* MOVIMIENTO DEL NOMBRE */
+.nombre {
+  animation: aparecerNombre 1.4s ease-out both;
+}
+
+/* BRILLO DEL LISTÓN */
+.liston {
+  animation: brilloListon 4s ease-in-out infinite;
+}
+
+/* SEPARADOR FLORAL */
+.separador-floral {
+  animation: flotarSuave 6s ease-in-out infinite;
+}
+
+/* REGALO Y SOMBRERO */
+.icono-regalo {
+  animation: flotarSuave 5s ease-in-out infinite;
+}
+
+.sombrero-acento {
+  animation: flotarSuave 6s ease-in-out infinite;
+}
+
+/* ANIMACIONES */
 @keyframes latidoSuave {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.025); }
+  0%, 100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.06);
+  }
 }
 
 @keyframes flotarSuave {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-4px); }
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes flotarDecoracion {
+  0%, 100% {
+    translate: 0 0;
+  }
+
+  50% {
+    translate: 0 -6px;
+  }
+}
+
+@keyframes aparecerMarco {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes aparecerNombre {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes brilloListon {
+  0%, 100% {
+    filter: brightness(1);
+  }
+
+  50% {
+    filter: brightness(1.18);
+  }
 }
 
 /* PORTADA DE APERTURA */
@@ -205,7 +303,7 @@ button {
   transform: scale(-1);
 }
 
-/* HERO / PORTADA PRINCIPAL */
+/* PORTADA PRINCIPAL */
 .hero {
   padding: 50px 18px 14px;
   background: radial-gradient(circle at 50% 0%, #c9a6f040, transparent 58%), var(--blanco);
@@ -695,24 +793,42 @@ button {
 }
 
 @keyframes subirLigero {
-  0% { transform: translateY(0); opacity: 0; }
-  15% { opacity: 0.75; }
-  100% { transform: translateY(-112vh); opacity: 0; }
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 0.75;
+  }
+
+  100% {
+    transform: translateY(-112vh);
+    opacity: 0;
+  }
 }
 
+/* AJUSTES PARA CELULARES PEQUEÑOS */
 @media (max-width: 380px) {
-  .nombre { font-size: 3.35rem; }
-  .reloj strong { font-size: 24px; }
-  .reloj .bloque-tiempo { min-width: 56px; }
-  .caballo-lateral { width: 130px; left: -38px; }
-  .flores-esquina { width: 165px; }
-}
+  .nombre {
+    font-size: 3.35rem;
+  }
 
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation: none !important;
-    transition: none !important;
-    scroll-behavior: auto !important;
+  .reloj strong {
+    font-size: 24px;
+  }
+
+  .reloj .bloque-tiempo {
+    min-width: 56px;
+  }
+
+  .caballo-lateral {
+    width: 130px;
+    left: -38px;
+  }
+
+  .flores-esquina {
+    width: 165px;
   }
 }
 </style>
@@ -741,7 +857,7 @@ button {
 
 <main class="invitacion">
 
-  <!-- 1. PORTADA CON ARCO Y FLORES DESBORDADAS -->
+  <!-- 1. PORTADA -->
   <section class="seccion hero revelar visible">
     <img class="flores-esquina esquina-top-izq" src="./decoracion4.png" alt="">
     <img class="flores-esquina esquina-top-der" src="./decoracion4.png" alt="">
@@ -766,20 +882,25 @@ button {
     <p class="estado-audio" id="estadoAudio">
       PRESIONA EL ♥ PARA REPRODUCIR LA CANCIÓN
     </p>
+
     <div class="progreso-audio">
       <div id="progresoAudio"></div>
     </div>
+
     <div class="controles-audio">
       <button onclick="reiniciarAudio()" aria-label="Reiniciar">|◀</button>
+
       <div class="anim-latido">
         <button class="btn-audio-principal" id="btnAudio" onclick="toggleAudio()" aria-label="Reproducir o pausar">♥</button>
       </div>
+
       <button onclick="toggleAudio()" aria-label="Pausar">❚❚</button>
     </div>
+
     <audio id="audioFondo" src="./cancion.mp3" preload="auto" loop></audio>
   </div>
 
-  <!-- 4. FRASE + PAPÁS + PADRINOS -->
+  <!-- 4. PAPÁS Y PADRINOS -->
   <section class="seccion familia revelar">
     <img class="flores-esquina esquina-mid-izq" src="./decoracion4.png" alt="">
     <img class="flores-esquina esquina-mid-der" src="./decoracion4.png" alt="">
@@ -791,6 +912,7 @@ button {
       </p>
 
       <h2 class="titulo-cursiva">Mis Papás</h2>
+
       <div class="nombres">
         Rodolfo Lopez Ramos<br>
         Martha Elena Gómez Jiménez
@@ -799,6 +921,7 @@ button {
       <img class="separador-floral" src="./decoracion5.png" alt="">
 
       <h2 class="titulo-cursiva">Mis Padrinos</h2>
+
       <div class="nombres">
         Alexis Octavio Nucamendi Pérez<br>
         Jhoana Guadalupe Alonso Vicente<br>
@@ -817,22 +940,29 @@ button {
   <!-- 6. CONTADOR -->
   <section class="contador-banda revelar">
     <h2>¿Cuánto Falta?</h2>
+
     <div class="reloj">
       <div class="bloque-tiempo">
         <strong id="dias">00</strong>
         <span>DÍAS</span>
       </div>
+
       <div class="puntos">:</div>
+
       <div class="bloque-tiempo">
         <strong id="horas">00</strong>
         <span>HORAS</span>
       </div>
+
       <div class="puntos">:</div>
+
       <div class="bloque-tiempo">
         <strong id="minutos">00</strong>
         <span>MINUTOS</span>
       </div>
+
       <div class="puntos">:</div>
+
       <div class="bloque-tiempo">
         <strong id="segundos">00</strong>
         <span>SEGUNDOS</span>
@@ -840,7 +970,7 @@ button {
     </div>
   </section>
 
-  <!-- 7. ITINERARIO (SOLO DIRECCIONES, SIN GPS) -->
+  <!-- 7. ITINERARIO -->
   <section class="seccion agenda revelar">
     <img class="caballo-lateral anim-flotar" src="./decoracion3.png" alt="Caballo decorativo">
     <img class="flores-esquina esquina-mid-der" style="top: 250px;" src="./decoracion4.png" alt="">
@@ -860,7 +990,7 @@ button {
     </div>
   </section>
 
-  <!-- 8. HERRADURA, HASHTAG, REGALO Y SOMBRERO -->
+  <!-- 8. DETALLES -->
   <section class="seccion detalles-extra revelar">
     <img class="flores-esquina esquina-bot-izq" style="bottom: 90px;" src="./decoracion4.png" alt="">
     <img class="flores-esquina esquina-mid-der" style="top: 140px;" src="./decoracion4.png" alt="">
@@ -871,10 +1001,12 @@ button {
     <div class="hashtag-pill">#XVABRILGUADALUPE</div>
 
     <h2 class="titulo-cursiva">Sugerencia de Regalo</h2>
+
     <p class="texto-seccion">
       Tu presencia y compañía es el mejor regalo
       que puedo recibir en este día tan especial.
     </p>
+
     <img class="icono-regalo" src="./decoracion7.png" alt="Regalo">
 
     <img class="sombrero-acento" src="./decoracion8.png" alt="Sombrero vaquero">
@@ -884,10 +1016,12 @@ button {
   <section class="cierre revelar">
     <div class="marco-cierre">
       <img src="./imagen1.jpg" alt="Abril Guadalupe">
+
       <div class="cierre-overlay">
         <p class="mensaje-final">
           Gracias por ser parte de este capítulo tan especial en mi vida.
         </p>
+
         <h2 class="te-esperamos">¡Te esperamos!</h2>
       </div>
     </div>
@@ -902,99 +1036,280 @@ button {
 </main>
 
 <script>
+
+/* =====================================
+   CONFIGURACIÓN DEL EVENTO
+===================================== */
+
 const FECHA_EVENTO = "2027-04-03T12:00:00-06:00";
 
+
+/* =====================================
+   APERTURA DE INVITACIÓN
+===================================== */
+
 function abrirInvitacion() {
+
   document.getElementById("sobrePortada").classList.add("oculto");
+
   const audio = document.getElementById("audioFondo");
+
   audio.play()
     .then(() => actualizarAudio(true))
     .catch(() => actualizarAudio(false));
+
 }
 
+
+/* =====================================
+   CONTROL DE MÚSICA
+===================================== */
+
 function actualizarAudio(reproduciendo) {
+
   const boton = document.getElementById("btnAudio");
   const estado = document.getElementById("estadoAudio");
+
   boton.textContent = reproduciendo ? "❚❚" : "♥";
+
   estado.textContent = reproduciendo
     ? "MÚSICA REPRODUCIÉNDOSE"
     : "PRESIONA EL ♥ PARA REPRODUCIR LA CANCIÓN";
+
 }
 
+
 function toggleAudio() {
+
   const audio = document.getElementById("audioFondo");
+
   if (audio.paused) {
+
     audio.play()
       .then(() => actualizarAudio(true))
       .catch(() => actualizarAudio(false));
+
   } else {
+
     audio.pause();
     actualizarAudio(false);
+
   }
+
 }
 
+
 function reiniciarAudio() {
+
   const audio = document.getElementById("audioFondo");
+
   audio.currentTime = 0;
+
   audio.play()
     .then(() => actualizarAudio(true))
     .catch(() => actualizarAudio(false));
+
 }
 
+
 const audio = document.getElementById("audioFondo");
-audio.addEventListener("timeupdate", function () {
+
+audio.addEventListener("timeupdate", function() {
+
   if (audio.duration) {
+
     document.getElementById("progresoAudio").style.width =
       (audio.currentTime / audio.duration) * 100 + "%";
+
   }
+
 });
+
 audio.addEventListener("play", () => actualizarAudio(true));
 audio.addEventListener("pause", () => actualizarAudio(false));
 
+
+/* =====================================
+   CONTADOR REGRESIVO
+===================================== */
+
 function actualizarContador() {
+
   const ahora = Date.now();
+
   const evento = new Date(FECHA_EVENTO).getTime();
+
   let diferencia = Math.max(0, evento - ahora);
 
   const dias = Math.floor(diferencia / 86400000);
-  const horas = Math.floor((diferencia % 86400000) / 3600000);
-  const minutos = Math.floor((diferencia % 3600000) / 60000);
-  const segundos = Math.floor((diferencia % 60000) / 1000);
 
-  document.getElementById("dias").textContent = String(dias).padStart(2, "0");
-  document.getElementById("horas").textContent = String(horas).padStart(2, "0");
-  document.getElementById("minutos").textContent = String(minutos).padStart(2, "0");
-  document.getElementById("segundos").textContent = String(segundos).padStart(2, "0");
+  const horas = Math.floor(
+    (diferencia % 86400000) / 3600000
+  );
+
+  const minutos = Math.floor(
+    (diferencia % 3600000) / 60000
+  );
+
+  const segundos = Math.floor(
+    (diferencia % 60000) / 1000
+  );
+
+  document.getElementById("dias").textContent =
+    String(dias).padStart(2, "0");
+
+  document.getElementById("horas").textContent =
+    String(horas).padStart(2, "0");
+
+  document.getElementById("minutos").textContent =
+    String(minutos).padStart(2, "0");
+
+  document.getElementById("segundos").textContent =
+    String(segundos).padStart(2, "0");
+
 }
+
 actualizarContador();
+
 setInterval(actualizarContador, 1000);
 
+
+/* =====================================
+   ANIMACIONES AL DESPLAZARSE
+===================================== */
+
+const seccionesAnimadas =
+  document.querySelectorAll(".revelar");
+
 if ("IntersectionObserver" in window) {
+
   const observador = new IntersectionObserver(
-    function (entradas) {
-      entradas.forEach(function (entrada) {
+
+    function(entradas) {
+
+      entradas.forEach(function(entrada) {
+
         if (entrada.isIntersecting) {
+
           entrada.target.classList.add("visible");
+
           observador.unobserve(entrada.target);
+
         }
+
       });
+
     },
-    { threshold: 0.05 }
+
+    {
+      threshold: 0.01,
+      rootMargin: "0px 0px 80px 0px"
+    }
+
   );
-  document.querySelectorAll(".revelar:not(.visible)").forEach(s => observador.observe(s));
+
+  seccionesAnimadas.forEach(function(seccion) {
+
+    if (!seccion.classList.contains("visible")) {
+
+      observador.observe(seccion);
+
+    }
+
+  });
+
 } else {
-  document.querySelectorAll(".revelar").forEach(s => s.classList.add("visible"));
+
+  seccionesAnimadas.forEach(function(seccion) {
+
+    seccion.classList.add("visible");
+
+  });
+
 }
 
-const contenedorDestellos = document.getElementById("destellos");
-for (let i = 0; i < 10; i++) {
-  const destello = document.createElement("span");
-  destello.className = "destello";
-  destello.style.left = (6 + Math.random() * 88) + "%";
-  destello.style.animationDuration = (10 + Math.random() * 7) + "s";
-  destello.style.animationDelay = (Math.random() * 8) + "s";
-  contenedorDestellos.appendChild(destello);
+
+/* =====================================
+   RESPALDO PARA CELULARES
+===================================== */
+
+let animacionPendiente = false;
+
+function comprobarAnimaciones() {
+
+  if (animacionPendiente) return;
+
+  animacionPendiente = true;
+
+  requestAnimationFrame(function() {
+
+    const alturaPantalla = window.innerHeight;
+
+    seccionesAnimadas.forEach(function(seccion) {
+
+      if (seccion.classList.contains("visible")) return;
+
+      const posicion = seccion.getBoundingClientRect();
+
+      if (posicion.top < alturaPantalla + 100) {
+
+        seccion.classList.add("visible");
+
+      }
+
+    });
+
+    animacionPendiente = false;
+
+  });
+
 }
+
+
+window.addEventListener("scroll", comprobarAnimaciones, {
+  passive: true
+});
+
+window.addEventListener("resize", comprobarAnimaciones);
+
+window.addEventListener("orientationchange", comprobarAnimaciones);
+
+
+/* =====================================
+   DESTELLOS DORADOS
+===================================== */
+
+const contenedorDestellos =
+  document.getElementById("destellos");
+
+contenedorDestellos.innerHTML = "";
+
+for (let i = 0; i < 16; i++) {
+
+  const destello = document.createElement("span");
+
+  destello.className = "destello";
+
+  destello.style.left =
+    (5 + Math.random() * 90) + "%";
+
+  destello.style.animationDuration =
+    (8 + Math.random() * 8) + "s";
+
+  destello.style.animationDelay =
+    (Math.random() * 10) + "s";
+
+  contenedorDestellos.appendChild(destello);
+
+}
+
+
+/* =====================================
+   COMPROBAR ANIMACIONES AL INICIAR
+===================================== */
+
+comprobarAnimaciones();
+
 </script>
 
 </body>
