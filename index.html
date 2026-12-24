@@ -46,15 +46,50 @@ button {
   -webkit-tap-highlight-color: transparent;
 }
 
+/* =====================================
+   FONDO GENERAL DIFUMINADO
+===================================== */
+
 .invitacion {
   width: 100%;
   max-width: 480px;
   margin: 0 auto;
   background:
-    radial-gradient(ellipse at 8% 8%, #eadcf8a8 0%, transparent 32%),
-    radial-gradient(ellipse at 92% 34%, #f1e8f8b0 0%, transparent 30%),
-    radial-gradient(ellipse at 12% 72%, #f7edf4 0%, transparent 28%),
-    linear-gradient(180deg, #fffdf9 0%, #faf6fc 48%, #fffdf9 100%);
+    radial-gradient(
+      ellipse at 5% 8%,
+      rgba(202, 170, 235, .43) 0%,
+      rgba(202, 170, 235, .15) 24%,
+      transparent 48%
+    ),
+    radial-gradient(
+      ellipse at 95% 22%,
+      rgba(232, 211, 246, .65) 0%,
+      rgba(232, 211, 246, .20) 28%,
+      transparent 52%
+    ),
+    radial-gradient(
+      ellipse at 10% 48%,
+      rgba(216, 191, 238, .32) 0%,
+      transparent 42%
+    ),
+    radial-gradient(
+      ellipse at 90% 70%,
+      rgba(242, 224, 197, .25) 0%,
+      transparent 42%
+    ),
+    radial-gradient(
+      ellipse at 50% 95%,
+      rgba(211, 188, 235, .40) 0%,
+      transparent 45%
+    ),
+    linear-gradient(
+      145deg,
+      #f4eafa 0%,
+      #fffdf9 25%,
+      #f7f0fb 52%,
+      #fffdf9 76%,
+      #f0e5f7 100%
+    );
   overflow: hidden;
   position: relative;
   box-shadow: 0 0 45px #0006;
@@ -146,8 +181,6 @@ button {
   animation: flotarDecoracion 6.5s ease-in-out infinite;
 }
 
-/* MOVIMIENTOS */
-
 @keyframes latidoSuave {
   0%, 100% {
     transform: scale(1);
@@ -223,7 +256,7 @@ button {
 }
 
 /* =====================================
-   SOBRE DE APERTURA
+   PORTADA DE APERTURA REDISEÑADA
 ===================================== */
 
 #sobrePortada {
@@ -236,8 +269,23 @@ button {
   padding: 22px;
   text-align: center;
   background:
-    radial-gradient(circle at 50% 12%, #ffffff55, transparent 42%),
-    linear-gradient(155deg, #d8c1f1 0%, #9470b7 58%, #462b5e 100%);
+    radial-gradient(
+      circle at 50% 12%,
+      rgba(246, 226, 166, .28),
+      transparent 38%
+    ),
+    radial-gradient(
+      circle at 10% 85%,
+      rgba(201, 166, 240, .40),
+      transparent 40%
+    ),
+    linear-gradient(
+      145deg,
+      #b99bd9 0%,
+      #805a9e 42%,
+      #57356f 72%,
+      #352044 100%
+    );
   perspective: 1100px;
   transition: opacity .9s ease, visibility .9s ease;
 }
@@ -248,22 +296,75 @@ button {
   pointer-events: none;
 }
 
+/* TARJETA PRINCIPAL */
+
 .sobre-card {
   width: 100%;
   max-width: 360px;
-  min-height: 390px;
-  padding: 48px 24px 38px;
+  min-height: 410px;
+  padding: 46px 24px 38px;
   position: relative;
   isolation: isolate;
-  background: linear-gradient(145deg, #fffdf9 0%, #f4eafb 100%);
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 0%,
+      rgba(201, 166, 240, .32),
+      transparent 55%
+    ),
+    linear-gradient(
+      150deg,
+      #76518f 0%,
+      #58366f 48%,
+      #39234d 100%
+    );
+
   border: 2px solid var(--oro);
-  outline: 1px solid #f6e2a655;
+  outline: 1px solid #f6e2a688;
   outline-offset: 6px;
-  box-shadow: 0 24px 60px #24122f70;
-  color: var(--lila-oscuro);
-  border-radius: 4px;
+
+  border-radius: 5px;
+
+  box-shadow:
+    0 22px 55px #1d102b88,
+    inset 0 0 30px #ffffff0d,
+    inset 0 0 0 8px #ffffff08;
+
+  color: var(--oro-claro);
+
   transform-style: preserve-3d;
   animation: entradaSobre 1.1s cubic-bezier(.2, .8, .2, 1) both;
+}
+
+/* MARCO DECORATIVO INTERIOR */
+
+.sobre-card .marco-interior {
+  position: absolute;
+  inset: 12px;
+  border: 1px solid #d9b66a88;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ESQUINAS DORADAS */
+
+.sobre-card .marco-interior:before,
+.sobre-card .marco-interior:after {
+  content: "✦";
+  position: absolute;
+  color: var(--oro-claro);
+  font-size: 20px;
+}
+
+.sobre-card .marco-interior:before {
+  top: -11px;
+  left: -9px;
+}
+
+.sobre-card .marco-interior:after {
+  bottom: -11px;
+  right: -9px;
 }
 
 /* TAPA DEL SOBRE */
@@ -275,13 +376,22 @@ button {
   left: -2px;
   right: -2px;
   top: -2px;
-  height: 48%;
-  background: linear-gradient(145deg, #b99bd9, #76518f);
+  height: 45%;
+
+  background: linear-gradient(
+    145deg,
+    #a984c6,
+    #68447f 75%,
+    #523267
+  );
+
   clip-path: polygon(0 0, 100% 0, 50% 100%);
   transform-origin: top center;
   backface-visibility: visible;
   transition: transform 1.05s cubic-bezier(.2, .75, .25, 1);
+
   border-top: 2px solid var(--oro);
+  filter: drop-shadow(0 3px 3px #24122f55);
 }
 
 .sobre-card:after {
@@ -291,10 +401,23 @@ button {
   left: 0;
   right: 0;
   bottom: 0;
-  height: 54%;
-  background: linear-gradient(135deg, #f9f3ff, #eadcf6);
-  clip-path: polygon(0 100%, 0 0, 50% 62%, 100% 0, 100% 100%);
-  opacity: .75;
+  height: 48%;
+
+  background: linear-gradient(
+    135deg,
+    #76518f,
+    #482c61
+  );
+
+  clip-path: polygon(
+    0 100%,
+    0 0,
+    50% 62%,
+    100% 0,
+    100% 100%
+  );
+
+  opacity: .85;
   pointer-events: none;
 }
 
@@ -313,51 +436,113 @@ button {
   opacity: 0;
 }
 
+/* SELLO DECORATIVO */
+
 .sobre-sello {
   width: 58px;
   height: 58px;
-  margin: 0 auto 14px;
-  border: 1px solid var(--oro);
+  margin: 0 auto 18px;
+
+  border: 2px solid var(--oro);
   border-radius: 50%;
+
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #fffaf0;
-  color: var(--lila-sombra);
+
+  background: linear-gradient(
+    145deg,
+    #a17bbd,
+    #58366f
+  );
+
+  color: var(--oro-claro);
   font-size: 27px;
-  box-shadow: 0 5px 18px #462b5e20;
+
+  box-shadow:
+    0 5px 18px #21122f66,
+    inset 0 0 10px #ffffff15;
 }
 
+/* TEXTO DE LA PORTADA */
+
 .sobre-sub {
-  font: 11px 'Cinzel', serif;
+  display: block;
+  position: relative;
+  z-index: 4;
+
+  font: 600 12px 'Cinzel', serif;
   letter-spacing: 3px;
-  color: var(--lila-sombra);
+
+  color: #ffe9a9;
+
+  text-shadow:
+    0 2px 5px #21122f,
+    0 0 12px #f6e2a655;
+
+  margin-bottom: 8px;
+  padding: 5px 0;
 }
 
 .sobre-titulo {
   font: 3.8rem 'Great Vibes', cursive;
-  margin: 12px 0;
-  color: var(--lila-oscuro);
+  margin: 10px 0;
+  color: #fff0c4;
+
+  text-shadow:
+    0 3px 5px #24122f88,
+    0 0 15px #f6e2a633;
+}
+
+.sobre-linea {
+  width: 115px;
+  height: 1px;
+  margin: 15px auto;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--oro-claro),
+    transparent
+  );
 }
 
 .sobre-nombre {
   font: 12px 'Cinzel', serif;
-  letter-spacing: 1px;
-  line-height: 1.8;
+  letter-spacing: 1.5px;
+  line-height: 1.9;
   margin-bottom: 24px;
-  color: var(--texto);
+  color: #fff0c4;
+  text-shadow: 0 2px 4px #21122f99;
 }
+
+/* BOTÓN */
 
 .btn-abrir {
   padding: 14px 30px;
   border: 2px solid var(--oro-claro);
   border-radius: 30px;
-  color: white;
-  background: linear-gradient(90deg, var(--lila-sombra), var(--lila-medio));
+
+  color: #fff2c9;
+
+  background: linear-gradient(
+    100deg,
+    #9b75bb,
+    #674181,
+    #9b75bb
+  );
+
   font: 600 11px 'Cinzel', serif;
   letter-spacing: 2px;
-  box-shadow: 0 7px 18px #462b5e35;
+
+  box-shadow:
+    0 7px 18px #21122f66,
+    inset 0 0 10px #ffffff15;
+
   animation: latidoSuave 2.1s ease-in-out infinite;
+}
+
+.btn-abrir:active {
+  transform: scale(.96);
 }
 
 @keyframes entradaSobre {
@@ -373,7 +558,7 @@ button {
 }
 
 /* =====================================
-   DECORACIONES EN ESQUINAS Y COSTADOS
+   DECORACIONES EN ESQUINAS
 ===================================== */
 
 .flores-esquina {
@@ -429,8 +614,11 @@ button {
 .hero {
   padding: 50px 18px 14px;
   background:
-    radial-gradient(circle at 50% 0%, #c9a6f04a, transparent 58%),
-    transparent;
+    radial-gradient(
+      circle at 50% 0%,
+      rgba(201, 166, 240, .30),
+      transparent 58%
+    );
 }
 
 .hero-sub {
@@ -471,6 +659,7 @@ button {
   margin: -22px auto 8px;
   padding: 12px;
   color: var(--oro-claro);
+
   background: linear-gradient(
     90deg,
     var(--lila-oscuro),
@@ -479,11 +668,21 @@ button {
     var(--lila-sombra),
     var(--lila-oscuro)
   );
+
   border-top: 2px solid var(--oro);
   border-bottom: 2px solid var(--oro);
+
   font: 700 16px 'Cinzel', serif;
   letter-spacing: 3px;
-  clip-path: polygon(0 0, 100% 0, 95% 50%, 100% 100%, 0 100%, 5% 50%);
+
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    95% 50%,
+    100% 100%,
+    0 100%,
+    5% 50%
+  );
 }
 
 .nombre {
@@ -516,12 +715,17 @@ button {
 }
 
 /* =====================================
-   REPRODUCTOR DE MÚSICA
+   REPRODUCTOR
 ===================================== */
 
 .reproductor {
   width: 100%;
-  background: linear-gradient(120deg, var(--lila-sombra), var(--lila-oscuro));
+  background: linear-gradient(
+    120deg,
+    var(--lila-sombra),
+    var(--lila-oscuro)
+  );
+
   padding: 18px 20px 22px;
   color: white;
   border-top: 2px solid var(--oro);
@@ -602,9 +806,9 @@ button {
   font-style: italic;
   margin: 0 auto 34px;
   color: var(--texto);
-  background: #fffdf9df;
-  border-radius: 14px;
   padding: 6px 8px;
+  background: transparent;
+  border-radius: 0;
 }
 
 .titulo-cursiva {
@@ -654,11 +858,16 @@ button {
 }
 
 /* =====================================
-   CONTADOR REGRESIVO
+   CONTADOR
 ===================================== */
 
 .contador-banda {
-  background: linear-gradient(125deg, var(--lila-oscuro), var(--lila-sombra));
+  background: linear-gradient(
+    125deg,
+    var(--lila-oscuro),
+    var(--lila-sombra)
+  );
+
   color: white;
   padding: 30px 18px 34px;
   border-top: 2px solid var(--oro);
@@ -728,8 +937,8 @@ button {
   position: relative;
   z-index: 3;
   max-width: 255px;
-  background: #fffdf9df;
-  border-radius: 14px;
+  background: transparent;
+  border-radius: 0;
   padding: 8px 10px;
   margin: 0 auto 44px;
 }
@@ -773,7 +982,7 @@ button {
 }
 
 /* =====================================
-   HERRADURA, HASHTAG, REGALO Y SOMBRERO
+   DETALLES
 ===================================== */
 
 .detalles-extra {
@@ -822,8 +1031,8 @@ button {
   margin: 10px auto 16px;
   position: relative;
   z-index: 3;
-  background: #fffdf9df;
-  border-radius: 12px;
+  background: transparent;
+  border-radius: 0;
   padding: 4px 8px;
 }
 
@@ -848,19 +1057,21 @@ button {
 }
 
 /* =====================================
-   COLOR RESERVADO PARA LA QUINCEAÑERA
+   COLOR RESERVADO
+   SIN CUADRO NI FONDO
 ===================================== */
 
 .color-reservado {
   position: relative;
   z-index: 3;
   max-width: 340px;
-  margin: 32px auto 4px;
-  padding: 20px 18px 22px;
-  border: 1px solid #d9b66a;
-  border-radius: 18px;
-  background: linear-gradient(145deg, #fffdf9ed, #f1e7f9ed);
-  box-shadow: 0 10px 26px #462b5e12;
+  margin: 36px auto 4px;
+  padding: 12px 8px 10px;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  text-align: center;
 }
 
 .color-reservado .etiqueta {
@@ -871,59 +1082,27 @@ button {
 }
 
 .color-reservado h3 {
-  font: 2.3rem 'Great Vibes', cursive;
+  font: 2.5rem 'Great Vibes', cursive;
   color: var(--lila-oscuro);
-  margin-bottom: 6px;
+  margin-bottom: 8px;
 }
 
 .color-reservado p {
-  font-size: 17px;
-  line-height: 1.45;
+  font-size: 18px;
+  line-height: 1.5;
   color: var(--texto);
 }
 
-/* SILUETA DEL VESTIDO */
+/* NUEVA IMAGEN DECORACION9 */
 
-.vestido-icono {
-  width: 58px;
-  height: 70px;
-  margin: 0 auto 10px;
-  position: relative;
-  animation: vestidoFlota 4.5s ease-in-out infinite;
-}
-
-.vestido-icono:before {
-  content: "";
-  position: absolute;
-  left: 20px;
-  top: 0;
-  width: 18px;
-  height: 15px;
-  border-radius: 7px 7px 3px 3px;
-  background: linear-gradient(135deg, #d9c1f0, #a57fd4);
-  border: 1px solid #8f6bb5;
-}
-
-.vestido-icono:after {
-  content: "";
-  position: absolute;
-  left: 5px;
-  top: 13px;
-  width: 48px;
-  height: 52px;
-  background: linear-gradient(135deg, #d9c1f0, #a57fd4 70%, #8e6bb3);
-  clip-path: polygon(35% 0, 65% 0, 100% 100%, 0 100%);
-  border-bottom: 2px solid var(--oro);
-}
-
-@keyframes vestidoFlota {
-  0%, 100% {
-    transform: translateY(0) rotate(-2deg);
-  }
-
-  50% {
-    transform: translateY(-8px) rotate(2deg);
-  }
+.icono-vestuario {
+  width: 115px;
+  height: auto;
+  max-height: 135px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto 12px;
+  animation: flotarSuave 5s ease-in-out infinite;
 }
 
 /* =====================================
@@ -1049,7 +1228,7 @@ button {
 }
 
 /* =====================================
-   AJUSTES PARA CELULARES PEQUEÑOS
+   CELULARES PEQUEÑOS
 ===================================== */
 
 @media (max-width: 380px) {
@@ -1077,9 +1256,21 @@ button {
   .sobre-titulo {
     font-size: 3.3rem;
   }
+
+  .sobre-card {
+    min-height: 390px;
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .icono-vestuario {
+    width: 100px;
+  }
 }
 
-/* RESPETAR LA PREFERENCIA DE MOVIMIENTO DEL DISPOSITIVO */
+/* =====================================
+   RESPETAR MOVIMIENTO REDUCIDO
+===================================== */
 
 @media (prefers-reduced-motion: reduce) {
   .revelar {
@@ -1102,29 +1293,41 @@ button {
   .herradura-centro,
   .ilustracion-principal,
   .flores-pie,
-  .vestido-icono {
+  .icono-vestuario {
     animation-duration: 12s;
   }
 }
+
 </style>
 </head>
 
 <body>
 
 <!-- =====================================
-     PORTADA DE APERTURA TIPO SOBRE
+     PORTADA DE APERTURA
 ===================================== -->
 
 <div id="sobrePortada">
+
   <div class="sobre-card" id="sobreCard">
+
+    <div class="marco-interior"></div>
 
     <div class="sobre-contenido">
 
       <div class="sobre-sello">✦</div>
 
-      <p class="sobre-sub">ESTÁS INVITADO A</p>
+      <p class="sobre-sub">
+        ESTÁS INVITADO A
+      </p>
 
-      <h1 class="sobre-titulo">Mis XV Años</h1>
+      <div class="sobre-linea"></div>
+
+      <h1 class="sobre-titulo">
+        Mis XV Años
+      </h1>
+
+      <div class="sobre-linea"></div>
 
       <p class="sobre-nombre">
         ABRIL GUADALUPE<br>
@@ -1138,6 +1341,7 @@ button {
     </div>
 
   </div>
+
 </div>
 
 <div class="destellos" id="destellos"></div>
@@ -1162,15 +1366,21 @@ button {
       alt=""
     >
 
-    <p class="hero-sub">ACOMPÁÑAME A CELEBRAR</p>
+    <p class="hero-sub">
+      ACOMPÁÑAME A CELEBRAR
+    </p>
 
     <div class="marco-arco">
       <img src="./imagen2.jpg" alt="Abril Guadalupe">
     </div>
 
-    <div class="liston">MIS XV AÑOS</div>
+    <div class="liston">
+      MIS XV AÑOS
+    </div>
 
-    <h1 class="nombre">Abril Guadalupe</h1>
+    <h1 class="nombre">
+      Abril Guadalupe
+    </h1>
 
   </section>
 
@@ -1261,7 +1471,9 @@ button {
         quiero compartir contigo este día inolvidable.
       </p>
 
-      <h2 class="titulo-cursiva">Mis Papás</h2>
+      <h2 class="titulo-cursiva">
+        Mis Papás
+      </h2>
 
       <div class="nombres">
         Rodolfo Lopez Ramos<br>
@@ -1274,7 +1486,9 @@ button {
         alt=""
       >
 
-      <h2 class="titulo-cursiva">Mis Padrinos</h2>
+      <h2 class="titulo-cursiva">
+        Mis Padrinos
+      </h2>
 
       <div class="nombres">
         Alexis Octavio Nucamendi Pérez<br>
@@ -1304,7 +1518,9 @@ button {
 
   <section class="contador-banda revelar">
 
-    <h2>¿Cuánto Falta?</h2>
+    <h2>
+      ¿Cuánto Falta?
+    </h2>
 
     <div class="reloj">
 
@@ -1359,7 +1575,9 @@ button {
 
     <div class="evento ceremonia">
 
-      <h3>Ceremonia</h3>
+      <h3>
+        Ceremonia
+      </h3>
 
       <p class="lugar-titulo">
         CAPILLA DE NUESTRA SEÑORA DE GUADALUPE
@@ -1377,7 +1595,9 @@ button {
 
     <div class="evento recepcion">
 
-      <h3>Recepción</h3>
+      <h3>
+        Recepción
+      </h3>
 
       <p class="lugar-titulo">
         SALÓN DE FIESTAS MARI
@@ -1450,17 +1670,23 @@ button {
       alt="Sombrero vaquero"
     >
 
-    <!-- COLOR RESERVADO -->
+    <!-- COLOR RESERVADO PARA LA QUINCEAÑERA -->
 
     <div class="color-reservado revelar">
 
-      <div class="vestido-icono" aria-hidden="true"></div>
+      <img
+        class="icono-vestuario"
+        src="./decoracion9.png"
+        alt="Decoración del color reservado"
+      >
 
       <p class="etiqueta">
         UN DETALLE ESPECIAL
       </p>
 
-      <h3>Color reservado</h3>
+      <h3>
+        Color reservado
+      </h3>
 
       <p>
         El tono <strong>lila / lavanda</strong> está reservado
@@ -1480,7 +1706,10 @@ button {
 
     <div class="marco-cierre">
 
-      <img src="./imagen1.jpg" alt="Abril Guadalupe">
+      <img
+        src="./imagen1.jpg"
+        alt="Abril Guadalupe"
+      >
 
       <div class="cierre-overlay">
 
@@ -1722,7 +1951,7 @@ if ("IntersectionObserver" in window) {
 
 
 /* =====================================
-   RESPALDO PARA NAVEGADORES MÓVILES
+   RESPALDO PARA CELULARES
 ===================================== */
 
 let animacionPendiente = false;
