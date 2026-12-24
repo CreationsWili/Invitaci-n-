@@ -63,11 +63,14 @@ button {
   overflow: hidden;
 }
 
-/* ENTRADAS SUAVES AL SCROLL (SIN TEMBLOR) */
+/* ENTRADAS MÁS PAUSADAS Y APRECIABLES EN CELULAR */
 .revelar {
   opacity: 0;
-  transform: translate3d(0, 26px, 0);
-  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+  transform: translate3d(0, 36px, 0);
+  transition:
+    opacity 1.25s cubic-bezier(0.22, 1, 0.36, 1) 0.12s,
+    transform 1.25s cubic-bezier(0.22, 1, 0.36, 1) 0.12s;
+  will-change: opacity, transform;
 }
 
 .revelar.visible {
@@ -79,12 +82,12 @@ button {
 .anim-latido {
   display: inline-block;
   will-change: transform;
-  animation: latidoSeguro 2.4s ease-in-out infinite;
+  animation: latidoSeguro 2.8s ease-in-out infinite;
 }
 
 .anim-flotar {
   will-change: transform;
-  animation: flotarSeguro 5.5s ease-in-out infinite;
+  animation: flotarSeguro 6.5s ease-in-out infinite;
 }
 
 @keyframes latidoSeguro {
@@ -94,7 +97,7 @@ button {
 
 @keyframes flotarSeguro {
   0%, 100% { transform: translate3d(0, 0, 0); }
-  50% { transform: translate3d(0, -6px, 0); }
+  50% { transform: translate3d(0, -7px, 0); }
 }
 
 /* PORTADA DE APERTURA */
@@ -110,7 +113,7 @@ button {
   background:
     radial-gradient(circle at 50% 15%, #ffffff35, transparent 45%),
     linear-gradient(160deg, var(--lila), var(--lila-sombra) 65%, var(--lila-oscuro));
-  transition: opacity 0.45s ease, visibility 0.45s ease;
+  transition: opacity 0.6s ease, visibility 0.6s ease;
 }
 
 #sobrePortada.oculto {
@@ -160,7 +163,7 @@ button {
   letter-spacing: 2px;
 }
 
-/* DECORACIONES EN ESQUINAS / COSTADOS (MÁS GRANDES Y SIN INVADIR TEXTO) */
+/* DECORACIONES EN ESQUINAS / COSTADOS */
 .flores-esquina {
   position: absolute;
   width: 195px;
@@ -275,7 +278,7 @@ button {
   margin: 12px 0 6px;
 }
 
-/* ILUSTRACIÓN PRINCIPAL (SIN ANIMACIÓN DE ESCALA/TEMBLOR EN MÓVIL) */
+/* ILUSTRACIÓN PRINCIPAL */
 .ilustracion-wrap {
   padding: 8px 0 0;
   background: var(--blanco);
@@ -676,7 +679,7 @@ button {
   text-align: center;
 }
 
-/* DESTELLOS VERTICALES FIJOS (SIN REBOTE LATERAL) */
+/* DESTELLOS VERTICALES FIJOS */
 .destellos {
   position: fixed;
   inset: 0;
@@ -693,7 +696,7 @@ button {
   height: 5px;
   background: var(--oro-claro);
   border-radius: 50%;
-  animation: subirVertical 9s linear infinite;
+  animation: subirVertical 11s linear infinite;
   opacity: 0;
   will-change: transform, opacity;
 }
@@ -983,7 +986,10 @@ if ("IntersectionObserver" in window) {
         }
       });
     },
-    { threshold: 0.08 }
+    {
+      threshold: 0.18,
+      rootMargin: "0px 0px -12% 0px"
+    }
   );
   document.querySelectorAll(".revelar:not(.visible)").forEach(s => observador.observe(s));
 } else {
@@ -995,8 +1001,8 @@ for (let i = 0; i < 16; i++) {
   const destello = document.createElement("span");
   destello.className = "destello";
   destello.style.left = (4 + Math.random() * 92) + "%";
-  destello.style.animationDuration = (6.5 + Math.random() * 7.5) + "s";
-  destello.style.animationDelay = (Math.random() * 8) + "s";
+  destello.style.animationDuration = (9 + Math.random() * 8) + "s";
+  destello.style.animationDelay = (Math.random() * 9) + "s";
   contenedorDestellos.appendChild(destello);
 }
 </script>
